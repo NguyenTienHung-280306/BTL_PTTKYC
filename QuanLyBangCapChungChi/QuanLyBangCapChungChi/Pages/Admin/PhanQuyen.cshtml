@@ -1,0 +1,351 @@
+@page
+@model QuanLyBangCapChungChi.Pages.Admin.PhanQuyenModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Phân Quyền Người Dùng - Admin Portal";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-[#F1F5F9] text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+    <!-- SIDEBAR ĐỒNG BỘ CHUẨN -->
+    <aside class="w-full md:w-64 bg-[#0F172A] text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800 min-h-screen">
+        <div>
+            <!-- Sidebar Header with New Prestigious Logo Emblem -->
+            <div class="h-20 px-4 flex items-center gap-3 border-b border-slate-800/80 bg-slate-950/60">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0F172A] via-[#1E3A8A] to-[#2563EB] p-1.5 flex items-center justify-center text-white shadow-md shadow-blue-950/40 ring-1 ring-white/20 flex-shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" class="fill-blue-500/25 stroke-sky-300"/>
+                        <path d="M12 6.2l1.3 2.6 2.9.4-2.1 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2.1-2 2.9-.4 1.3-2.6z" class="fill-amber-400 stroke-amber-400" stroke-width="0.6"/>
+                        <path d="M8.5 13.8l2.2 2.2 4.8-4.8" class="stroke-white" stroke-width="2.2"/>
+                    </svg>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-[#0F172A] rounded-full flex items-center justify-center">
+                        <span class="w-1 h-1 bg-white rounded-full"></span>
+                    </span>
+                </div>
+                <div class="truncate">
+                    <h2 class="text-xs font-black text-white tracking-wider uppercase flex items-center gap-1.5">
+                        <span>ADMIN PORTAL</span>
+                        <span class="px-1.5 py-0.2 text-[9px] font-bold rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">v2.5</span>
+                    </h2>
+                    <span class="text-[10px] text-slate-400 font-medium block truncate">Quản Lý Văn Bằng Quốc Gia</span>
+                </div>
+            </div>
+
+            <!-- Profile Info Widget -->
+            <div class="p-3 mx-3 my-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm flex items-center gap-3">
+                <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xs shadow-inner flex-shrink-0">
+                    AD
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-900"></span>
+                </div>
+                <div class="truncate flex-1">
+                    <div class="text-xs font-bold text-white truncate">TS. Trần Quang Hưng</div>
+                    <div class="text-[10px] text-blue-400 font-medium truncate">Trưởng phòng Khảo thí</div>
+                </div>
+            </div>
+
+            <nav class="px-3 space-y-1 text-xs font-medium">
+                <div class="px-3 pt-2 pb-1 text-[10px] uppercase font-bold tracking-wider text-slate-400">Trung tâm điều hành</div>
+                <a href="/Admin" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span>Tổng quan (Dashboard)</span>
+                </a>
+                <a href="/Admin/ChungChi" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Quản lý chứng chỉ</span>
+                    </div>
+                </a>
+                <a href="/Admin/ThiSinh" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span>Quản lý thí sinh</span>
+                </a>
+                
+                <div class="px-3 pt-3 pb-1 text-[10px] uppercase font-bold tracking-wider text-slate-400">Nghiệp vụ văn bằng</div>
+                <a href="/Admin/CapBanCung" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Cấp chứng chỉ cứng</span>
+                    </div>
+                </a>
+                <a href="/Admin/Excel" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Nhập / Xuất Excel</span>
+                </a>
+                <a href="/Admin/AuditLog" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Nhật ký hệ thống (Audit)</span>
+                </a>
+                <a href="/Admin/PhanQuyen" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] text-white font-bold shadow-md shadow-blue-900/30 transition">
+                    <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Phân quyền người dùng</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-3 border-t border-slate-800">
+            <a href="/" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <span>&larr; Về Cổng Tra Cứu Công Khai</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 p-6 space-y-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Quản Trị Người Dùng & Phân Quyền Vai Trò</h2>
+                <p class="text-xs text-slate-500">Quản lý danh sách tài khoản cán bộ khảo thí, quản trị viên và chỉnh sửa quyền thao tác</p>
+            </div>
+            <button onclick="openModalAddUser()" class="px-4 py-2 bg-[#1E3A8A] text-white text-xs font-bold rounded-lg shadow hover:bg-blue-900">+ Thêm Tài Khoản</button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-left text-xs text-slate-600">
+                <thead class="bg-slate-50 text-slate-700 uppercase font-bold text-[11px] border-b">
+                    <tr>
+                        <th class="px-5 py-3.5">Họ Tên Cán Bộ</th>
+                        <th class="px-5 py-3.5">Tên Đăng Nhập</th>
+                        <th class="px-5 py-3.5">Email / SĐT</th>
+                        <th class="px-5 py-3.5">Vai Trò Hệ Thống</th>
+                        <th class="px-5 py-3.5">Trạng Thái</th>
+                        <th class="px-5 py-3.5 text-right">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="user-table-body" class="divide-y divide-slate-100">
+                    <tr><td colspan="6" class="p-4 text-center text-slate-400">Đang tải danh sách tài khoản...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Thêm Tài Khoản -->
+    <div id="modal-adduser" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-bold text-slate-900 text-base">Thêm Tài Khoản Người Dùng Mới</h3>
+                <button onclick="closeModalAddUser()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+            </div>
+            <form onsubmit="handleAddUser(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Họ và tên cán bộ <span class="text-red-500">*</span></label>
+                    <input type="text" id="u-hoten" required placeholder="VD: ThS. Hoàng Văn Nam" class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Tên đăng nhập <span class="text-red-500">*</span></label>
+                    <input type="text" id="u-username" required placeholder="VD: nam.hv_khaothi" class="w-full px-3 py-2 border rounded-lg font-mono">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Mật khẩu ban đầu <span class="text-red-500">*</span></label>
+                    <input type="password" id="u-password" required value="Password@123" class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Email</label>
+                        <input type="email" id="u-email" placeholder="nam.hv@edu.vn" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Số điện thoại</label>
+                        <input type="text" id="u-sdt" placeholder="0912345678" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Vai trò</label>
+                    <select id="u-role" class="w-full px-3 py-2 border rounded-lg bg-white">
+                        <option value="CanBoKhaoThi">Cán Bộ Khảo Thí</option>
+                        <option value="Admin">Quản Trị Viên Cấp Cao</option>
+                        <option value="SinhVien">Thí Sinh / Sinh Viên</option>
+                    </select>
+                </div>
+                <div class="pt-3 border-t flex justify-end gap-2">
+                    <button type="button" onclick="closeModalAddUser()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-[#1E3A8A] text-white font-bold rounded-lg hover:bg-blue-900 shadow">Tạo Tài Khoản</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Sửa Thông Tin Tài Khoản -->
+    <div id="modal-edituser" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-bold text-slate-900 text-base">Chỉnh Sửa Thông Tin & Phân Quyền</h3>
+                <button onclick="closeModalEditUser()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+            </div>
+            <form onsubmit="handleEditUser(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="edit-id">
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Tên đăng nhập (Không thể sửa)</label>
+                    <input type="text" id="edit-username" disabled class="w-full px-3 py-2 border rounded-lg bg-slate-100 font-mono text-slate-500">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Họ và tên cán bộ <span class="text-red-500">*</span></label>
+                    <input type="text" id="edit-hoten" required class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Email</label>
+                        <input type="email" id="edit-email" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Số điện thoại</label>
+                        <input type="text" id="edit-sdt" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Vai trò hệ thống</label>
+                        <select id="edit-role" class="w-full px-3 py-2 border rounded-lg bg-white">
+                            <option value="CanBoKhaoThi">Cán Bộ Khảo Thí</option>
+                            <option value="Admin">Quản Trị Viên Cấp Cao</option>
+                            <option value="SinhVien">Thí Sinh / Sinh Viên</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Trạng thái tài khoản</label>
+                        <select id="edit-status" class="w-full px-3 py-2 border rounded-lg bg-white">
+                            <option value="true">Hoạt động</option>
+                            <option value="false">Tạm khóa</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Đặt mật khẩu mới (Bỏ trống nếu không đổi)</label>
+                    <input type="password" id="edit-password" placeholder="Nhập mật khẩu mới..." class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                <div class="pt-3 border-t flex justify-end gap-2">
+                    <button type="button" onclick="closeModalEditUser()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-[#1E3A8A] text-white font-bold rounded-lg hover:bg-blue-900 shadow">Lưu Thay Đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let cachedUsers = [];
+
+        function openModalAddUser() { document.getElementById('modal-adduser').classList.remove('hidden'); }
+        function closeModalAddUser() { document.getElementById('modal-adduser').classList.add('hidden'); }
+
+        function openModalEditUser(id) {
+            const user = cachedUsers.find(u => u.id === id);
+            if (!user) return;
+            document.getElementById('edit-id').value = user.id;
+            document.getElementById('edit-username').value = user.tenDangNhap;
+            document.getElementById('edit-hoten').value = user.hoTen;
+            document.getElementById('edit-email').value = user.email || '';
+            document.getElementById('edit-sdt').value = user.soDienThoai || '';
+            document.getElementById('edit-role').value = user.vaiTro;
+            document.getElementById('edit-status').value = user.daKichHoat ? 'true' : 'false';
+            document.getElementById('edit-password').value = '';
+            document.getElementById('modal-edituser').classList.remove('hidden');
+        }
+
+        function closeModalEditUser() {
+            document.getElementById('modal-edituser').classList.add('hidden');
+        }
+
+        async function loadUsers() {
+            try {
+                const res = await fetch('/api/taikhoan/all');
+                const users = await res.json();
+                cachedUsers = users;
+                const tbody = document.getElementById('user-table-body');
+                if (!users || users.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">Chưa có người dùng nào.</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = users.map(u => {
+                    const isActive = u.daKichHoat !== false && u.trangThai !== 'Tạm khóa';
+                    const statusText = isActive ? 'Hoạt động' : 'Tạm khóa';
+                    const badgeClass = isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300';
+
+                    return `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-5 py-3.5 font-bold text-slate-900">${u.hoTen}</td>
+                            <td class="px-5 py-3.5 font-mono text-blue-900 font-semibold">${u.tenDangNhap}</td>
+                            <td class="px-5 py-3.5 text-slate-500">${u.email || u.soDienThoai || '---'}</td>
+                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">${u.vaiTro}</span></td>
+                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full ${badgeClass} font-bold text-[11px]">${statusText}</span></td>
+                            <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-2">
+                                <button onclick="openModalEditUser(${u.id})" class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded font-semibold text-xs border border-blue-200 shadow-sm transition">Sửa thông tin</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function handleAddUser(e) {
+            e.preventDefault();
+            const payload = {
+                hoTen: document.getElementById('u-hoten').value.trim(),
+                tenDangNhap: document.getElementById('u-username').value.trim(),
+                matKhauHash: document.getElementById('u-password').value,
+                email: document.getElementById('u-email').value.trim(),
+                soDienThoai: document.getElementById('u-sdt').value.trim(),
+                vaiTro: document.getElementById('u-role').value,
+                daKichHoat: true
+            };
+            try {
+                const res = await fetch('/api/taikhoan/create', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const resData = await res.json();
+                if (resData.success) {
+                    closeModalAddUser();
+                    loadUsers();
+                    alert('Thêm tài khoản thành công!');
+                } else {
+                    alert('Lỗi: ' + resData.message);
+                }
+            } catch (e) {
+                alert('Lỗi kết nối khi thêm tài khoản');
+            }
+        }
+
+        async function handleEditUser(e) {
+            e.preventDefault();
+            const payload = {
+                id: parseInt(document.getElementById('edit-id').value),
+                hoTen: document.getElementById('edit-hoten').value.trim(),
+                email: document.getElementById('edit-email').value.trim(),
+                soDienThoai: document.getElementById('edit-sdt').value.trim(),
+                vaiTro: document.getElementById('edit-role').value,
+                daKichHoat: document.getElementById('edit-status').value === 'true',
+                matKhau: document.getElementById('edit-password').value
+            };
+            try {
+                const res = await fetch('/api/taikhoan/update', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const resData = await res.json();
+                if (resData.success) {
+                    closeModalEditUser();
+                    loadUsers();
+                    alert('Cập nhật thông tin tài khoản thành công!');
+                } else {
+                    alert('Lỗi: ' + (resData.message || 'Không thể cập nhật'));
+                }
+            } catch (e) {
+                alert('Lỗi kết nối khi cập nhật thông tin');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadUsers);
+    </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\models\\chungchingoaingu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\models\\chungchingoaingu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\models\\dotnopchungchi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\models\\dotnopchungchi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\models\\loaichungchi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\models\\loaichungchi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\models\\yeucaucapbancung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\models\\yeucaucapbancung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\models\\nhatkyhethong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\models\\nhatkyhethong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\lienhe.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\lienhe.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\inchungchi.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\inchungchi.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\admin\\auditlog.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\admin\\auditlog.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\pages\\admin\\adminpagesmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\pages\\admin\\adminpagesmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|e:\\btl_pttkyc\\quanlybangcapchungchi\\quanlybangcapchungchi\\viewmodels\\chungchivm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DE2930C-EB3A-5B41-1946-58A88704C5CA}|QuanLyBangCapChungChi\\QuanLyBangCapChungChi.csproj|solutionrelative:quanlybangcapchungchi\\viewmodels\\chungchivm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 98,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\appsettings.json",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\appsettings.json",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\appsettings.json",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\appsettings.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA0AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-28T11:20:09.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "YeuCauCapBanCung.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\YeuCauCapBanCung.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Models\\YeuCauCapBanCung.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\YeuCauCapBanCung.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Models\\YeuCauCapBanCung.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:09:59.692Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TaiKhoan.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\TaiKhoan.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Models\\TaiKhoan.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\TaiKhoan.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Models\\TaiKhoan.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:09:58.432Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LoaiChungChi.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\LoaiChungChi.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Models\\LoaiChungChi.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\LoaiChungChi.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Models\\LoaiChungChi.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:09:56.889Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Data\\DbInitializer.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Data\\DbInitializer.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:09:53.389Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA5wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:09:50.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DotNopChungChi.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\DotNopChungChi.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Models\\DotNopChungChi.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\DotNopChungChi.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Models\\DotNopChungChi.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:10:05.752Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-28T10:10:13.779Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ChungChiNgoaiNgu.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\ChungChiNgoaiNgu.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Models\\ChungChiNgoaiNgu.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\ChungChiNgoaiNgu.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Models\\ChungChiNgoaiNgu.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:08:57.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "LienHe.cshtml",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\LienHe.cshtml",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\LienHe.cshtml",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\LienHe.cshtml",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\LienHe.cshtml",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-28T10:09:38.598Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\Privacy.cshtml",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Privacy.cshtml",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-28T10:09:37.217Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "InChungChi.cshtml",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\InChungChi.cshtml",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\InChungChi.cshtml",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\InChungChi.cshtml",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\InChungChi.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-28T10:09:31.808Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NhatKyHeThong.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\NhatKyHeThong.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Models\\NhatKyHeThong.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Models\\NhatKyHeThong.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Models\\NhatKyHeThong.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:08:58.405Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AuditLog.cshtml",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Admin\\AuditLog.cshtml",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\Admin\\AuditLog.cshtml",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Admin\\AuditLog.cshtml",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\Admin\\AuditLog.cshtml",
+              "ViewState": "AgIAALAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-28T10:09:07.415Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AdminPagesModels.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Admin\\AdminPagesModels.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\Admin\\AdminPagesModels.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Admin\\AdminPagesModels.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\Admin\\AdminPagesModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T10:09:06.178Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\Pages\\Index.cshtml",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\Pages\\Index.cshtml",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAAAGkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-28T10:08:44.987Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ChungChiVM.cs",
+              "DocumentMoniker": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\ViewModels\\ChungChiVM.cs",
+              "RelativeDocumentMoniker": "QuanLyBangCapChungChi\\ViewModels\\ChungChiVM.cs",
+              "ToolTip": "E:\\BTL_PTTKYC\\QuanLyBangCapChungChi\\QuanLyBangCapChungChi\\ViewModels\\ChungChiVM.cs",
+              "RelativeToolTip": "QuanLyBangCapChungChi\\ViewModels\\ChungChiVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T09:54:55.832Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

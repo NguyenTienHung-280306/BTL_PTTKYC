@@ -1,0 +1,254 @@
+@page
+@model QuanLyBangCapChungChi.Pages.Admin.ThiSinhModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Quản Lý Hồ Sơ Thí Sinh - Admin Portal";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-[#F1F5F9] text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+    <!-- SIDEBAR ĐỒNG BỘ CHUẨN -->
+    <aside class="w-full md:w-64 bg-[#0F172A] text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800 min-h-screen">
+        <div>
+            <!-- Sidebar Header with New Prestigious Logo Emblem -->
+            <div class="h-20 px-4 flex items-center gap-3 border-b border-slate-800/80 bg-slate-950/60">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0F172A] via-[#1E3A8A] to-[#2563EB] p-1.5 flex items-center justify-center text-white shadow-md shadow-blue-950/40 ring-1 ring-white/20 flex-shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" class="fill-blue-500/25 stroke-sky-300"/>
+                        <path d="M12 6.2l1.3 2.6 2.9.4-2.1 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2.1-2 2.9-.4 1.3-2.6z" class="fill-amber-400 stroke-amber-400" stroke-width="0.6"/>
+                        <path d="M8.5 13.8l2.2 2.2 4.8-4.8" class="stroke-white" stroke-width="2.2"/>
+                    </svg>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-[#0F172A] rounded-full flex items-center justify-center">
+                        <span class="w-1 h-1 bg-white rounded-full"></span>
+                    </span>
+                </div>
+                <div class="truncate">
+                    <h2 class="text-xs font-black text-white tracking-wider uppercase flex items-center gap-1.5">
+                        <span>ADMIN PORTAL</span>
+                        <span class="px-1.5 py-0.2 text-[9px] font-bold rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">v2.5</span>
+                    </h2>
+                    <span class="text-[10px] text-slate-400 font-medium block truncate">Quản Lý Văn Bằng Quốc Gia</span>
+                </div>
+            </div>
+
+            <!-- Profile Info Widget -->
+            <div class="p-3 mx-3 my-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm flex items-center gap-3">
+                <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xs shadow-inner flex-shrink-0">
+                    AD
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-900"></span>
+                </div>
+                <div class="truncate flex-1">
+                    <div class="text-xs font-bold text-white truncate">TS. Trần Quang Hưng</div>
+                    <div class="text-[10px] text-blue-400 font-medium truncate">Trưởng phòng Khảo thí</div>
+                </div>
+            </div>
+
+            <nav class="px-3 space-y-1 text-xs font-medium">
+                <div class="px-3 pt-2 pb-1 text-[10px] uppercase font-bold tracking-wider text-slate-400">Trung tâm điều hành</div>
+                <a href="/Admin" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span>Tổng quan (Dashboard)</span>
+                </a>
+                <a href="/Admin/ChungChi" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Quản lý chứng chỉ</span>
+                    </div>
+                </a>
+                <a href="/Admin/ThiSinh" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] text-white font-bold shadow-md shadow-blue-900/30 transition">
+                    <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span>Quản lý thí sinh</span>
+                </a>
+                
+                <div class="px-3 pt-3 pb-1 text-[10px] uppercase font-bold tracking-wider text-slate-400">Nghiệp vụ văn bằng</div>
+                <a href="/Admin/CapBanCung" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Cấp chứng chỉ cứng</span>
+                    </div>
+                </a>
+                <a href="/Admin/Excel" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Nhập / Xuất Excel</span>
+                </a>
+                <a href="/Admin/AuditLog" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Nhật ký hệ thống (Audit)</span>
+                </a>
+                <a href="/Admin/PhanQuyen" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Phân quyền người dùng</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-3 border-t border-slate-800">
+            <a href="/" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <span>&larr; Về Cổng Tra Cứu Công Khai</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 p-6 space-y-6 overflow-y-auto">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Danh Sách Thí Sinh & Học Viên</h2>
+                <p class="text-xs text-slate-500">Quản lý thông tin định danh cá nhân, thẻ CCCD và hồ sơ chứng chỉ trong CSDL</p>
+            </div>
+            <button onclick="document.getElementById('modal-add-ts').classList.remove('hidden')" class="px-4 py-2 bg-[#1E3A8A] text-white text-xs font-bold rounded-lg shadow">+ Thêm Thí Sinh Mới</button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200">
+                <input type="text" id="ts-search" onkeyup="filterStudents()" placeholder="Tìm theo MSSV, CCCD hoặc Họ tên thí sinh..." class="w-full sm:w-80 px-3.5 py-2 border rounded-lg text-xs border-slate-300">
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-600">
+                    <thead class="bg-slate-50 text-slate-700 uppercase font-bold text-[11px] border-b">
+                        <tr>
+                            <th class="px-5 py-3.5">Họ và Tên</th>
+                            <th class="px-5 py-3.5">Mã SV / CCCD</th>
+                            <th class="px-5 py-3.5">Ngày Sinh</th>
+                            <th class="px-5 py-3.5">Khoa / Lớp</th>
+                            <th class="px-5 py-3.5">Chứng Chỉ Đã Đạt</th>
+                            <th class="px-5 py-3.5 text-right">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ts-table-body" class="divide-y divide-slate-100">
+                        <tr><td colspan="6" class="text-center py-6 text-slate-400">Đang tải dữ liệu từ CSDL...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm Thí Sinh -->
+    <div id="modal-add-ts" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 border-b mb-4">
+                <h4 class="font-bold text-slate-900 text-sm">Thêm Thí Sinh Mới Vào Cơ Sở Dữ Liệu</h4>
+                <button onclick="document.getElementById('modal-add-ts').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <form onsubmit="event.preventDefault(); createStudent();" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Mã Số Thí Sinh / MSSV <span class="text-red-500">*</span></label>
+                    <input type="text" id="add-mssv" required placeholder="VD: B21DCCN099" class="w-full px-3 py-2 border rounded-lg font-mono uppercase">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Họ và Tên <span class="text-red-500">*</span></label>
+                    <input type="text" id="add-hoten" required placeholder="VD: ĐẶNG MINH TUẤN" class="w-full px-3 py-2 border rounded-lg uppercase">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Số CCCD <span class="text-red-500">*</span></label>
+                        <input type="text" id="add-cccd" required placeholder="VD: 001203004812" class="w-full px-3 py-2 border rounded-lg font-mono">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Ngày Sinh <span class="text-red-500">*</span></label>
+                        <input type="date" id="add-ngaysinh" required value="2003-05-15" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Lớp</label>
+                        <input type="text" id="add-lop" value="D21CNPM02" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Khoa</label>
+                        <input type="text" id="add-khoa" value="Công nghệ Thông tin" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                </div>
+                <div class="pt-3 border-t flex justify-end gap-2">
+                    <button type="button" onclick="document.getElementById('modal-add-ts').classList.add('hidden')" class="px-4 py-2 border rounded-lg">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-[#1E3A8A] text-white font-bold rounded-lg shadow">Lưu Vào Database</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let studentsData = [];
+
+        async function loadStudents() {
+            try {
+                const res = await fetch('/api/thisinh/all');
+                studentsData = await res.json();
+                renderStudents(studentsData);
+            } catch (e) { }
+        }
+
+        function renderStudents(list) {
+            const tbody = document.getElementById('ts-table-body');
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Không có thí sinh nào.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map(s => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-3.5 font-bold text-slate-900">${s.hoTen}</td>
+                    <td class="px-5 py-3.5 font-mono">
+                        <span class="text-blue-800 font-bold block">${s.maSinhVien}</span>
+                        <span class="text-[10px] text-slate-400">CCCD: ${s.soCccd}</span>
+                    </td>
+                    <td class="px-5 py-3.5">${s.ngaySinh}</td>
+                    <td class="px-5 py-3.5">${s.khoa} - ${s.lop}</td>
+                    <td class="px-5 py-3.5">
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold text-[11px]">${s.chungChiGanNhat}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right text-blue-700 font-bold">
+                        <a href="/?cert=${encodeURIComponent(s.maSinhVien)}" target="_blank" class="hover:underline">Tra cứu</a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterStudents() {
+            const q = document.getElementById('ts-search').value.toLowerCase();
+            const filtered = studentsData.filter(s => 
+                s.hoTen.toLowerCase().includes(q) || 
+                s.maSinhVien.toLowerCase().includes(q) || 
+                s.soCccd.toLowerCase().includes(q)
+            );
+            renderStudents(filtered);
+        }
+
+        async function createStudent() {
+            const payload = {
+                maSinhVien: document.getElementById('add-mssv').value.trim(),
+                hoTen: document.getElementById('add-hoten').value.trim(),
+                soCccd: document.getElementById('add-cccd').value.trim(),
+                ngaySinh: document.getElementById('add-ngaysinh').value,
+                lop: document.getElementById('add-lop').value.trim(),
+                khoa: document.getElementById('add-khoa').value.trim(),
+                email: document.getElementById('add-mssv').value.trim().toLowerCase() + '@@student.edu.vn'
+            };
+
+            const res = await fetch('/api/thisinh/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('Đã thêm thí sinh mới vào cơ sở dữ liệu thành công!');
+                document.getElementById('modal-add-ts').classList.add('hidden');
+                loadStudents();
+            } else {
+                alert(data.message || 'Lỗi thêm thí sinh!');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadStudents);
+    </script>
+</body>
+</html>

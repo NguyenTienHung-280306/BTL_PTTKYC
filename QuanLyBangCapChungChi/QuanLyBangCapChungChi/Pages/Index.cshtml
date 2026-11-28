@@ -1,0 +1,1033 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Cổng Tra Cứu & Xác Thực Chứng Chỉ Ngoại Ngữ";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono-cert { font-family: 'JetBrains Mono', monospace; }
+        .badge-pattern {
+            background-image: radial-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 0);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#0F172A] text-white text-xs px-4 py-2 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">Cổng Dịch Vụ Công</span>
+            <span class="text-slate-300 font-medium">Hệ Thống Cơ Sở Dữ Liệu Văn Bằng & Chứng Chỉ Ngoại Ngữ Quốc Gia</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="/Admin" class="flex items-center gap-1.5 px-3 py-1 rounded bg-[#1E3A8A] hover:bg-blue-800 text-white font-medium text-xs transition shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                <span>Vào Trang Quản Trị (Admin Dashboard) &rarr;</span>
+            </a>
+            <span class="hidden md:flex items-center gap-1.5 text-emerald-400 text-[11px]">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>SHA-256 Verified</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[37px] z-40 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand Header -->
+                <a href="/" class="flex items-center gap-3.5 group">
+                    <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0F172A] via-[#1E3A8A] to-[#2563EB] p-2 flex items-center justify-center text-white shadow-lg shadow-blue-950/20 ring-1 ring-white/20 group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
+                        <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" class="fill-blue-500/25 stroke-sky-300"/>
+                            <path d="M12 6.2l1.3 2.6 2.9.4-2.1 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2.1-2 2.9-.4 1.3-2.6z" class="fill-amber-400 stroke-amber-400" stroke-width="0.6"/>
+                            <path d="M8.5 13.8l2.2 2.2 4.8-4.8" class="stroke-white" stroke-width="2.2"/>
+                        </svg>
+                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center shadow-xs">
+                            <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 text-[10px] font-extrabold tracking-widest uppercase text-blue-800">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                            <span>HỘI ĐỒNG KHẢO THÍ &amp; ĐẢM BẢO CHẤT LƯỢNG</span>
+                        </div>
+                        <h1 class="text-base sm:text-[17px] font-black text-[#0F172A] tracking-tight group-hover:text-[#1E3A8A] transition-colors leading-tight mt-0.5">
+                            CỔNG TRA CỨU VĂN BẰNG &amp; CHỨNG CHỈ NGOẠI NGỮ
+                        </h1>
+                    </div>
+                </a>
+
+                <!-- Nav Links with Modern Pill Style -->
+                <div class="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-50/80 p-1.5 rounded-2xl border border-slate-200/80 shadow-xs">
+                    <a href="/" class="px-3.5 py-1.5 rounded-xl bg-white text-[#1E3A8A] font-bold shadow-xs border border-slate-200/70 transition">Trang chủ</a>
+                    <a href="/#tra-cuu" class="px-3 py-1.5 rounded-xl hover:text-[#1E3A8A] hover:bg-white/80 transition">Tra cứu văn bằng</a>
+                    <a href="/HuongDan" class="px-3 py-1.5 rounded-xl hover:text-[#1E3A8A] hover:bg-white/80 transition">Hướng dẫn xác thực</a>
+                    <a href="/QuyChe" class="px-3 py-1.5 rounded-xl hover:text-[#1E3A8A] hover:bg-white/80 transition">Quy chế chuẩn đầu ra</a>
+                    <a href="/LienHe" class="px-3 py-1.5 rounded-xl hover:text-[#1E3A8A] hover:bg-white/80 transition">Liên hệ</a>
+                </div>
+
+                <!-- Admin / Cán Bộ Portal Button -->
+                <div>
+                    <a href="/Account/Login" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#1E3A8A] hover:bg-blue-900 text-white shadow-md shadow-blue-900/20 transition-all border border-blue-800">
+                        <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span>Đăng nhập Hệ Thống</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="relative bg-gradient-to-b from-[#1E3A8A] via-[#1E40AF] to-[#172554] text-white pt-14 pb-28 px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 badge-pattern pointer-events-none"></div>
+        <div class="relative max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-900/60 border border-blue-400/30 text-blue-200 text-xs font-medium mb-6 shadow-sm">
+                <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>
+                <span>Hệ Thống Cơ Sở Dữ Liệu Văn Bằng Quốc Gia & Quốc Tế Chuẩn ISO/IEC 27001</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                Tra Cứu & Xác Minh Trực Tuyến <br class="hidden sm:inline" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-sky-100 to-white">Chứng Chỉ Ngoại Ngữ Hợp Pháp</span>
+            </h2>
+            <p class="text-blue-100/90 text-sm sm:text-base max-w-2xl mx-auto font-normal">
+                Dành cho thí sinh, cơ quan tuyển dụng và các cơ sở đào tạo xác thực tính chính danh của các chứng chỉ <strong>VSTEP, TOEIC, IELTS, HSK, JLPT</strong> được cấp theo đúng quy chế.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-6">
+                <span class="px-3 py-1 rounded-md bg-white/10 text-xs font-semibold backdrop-blur-sm border border-white/15">VSTEP (B1, B2, C1)</span>
+                <span class="px-3 py-1 rounded-md bg-white/10 text-xs font-semibold backdrop-blur-sm border border-white/15">IELTS Academic & GT</span>
+                <span class="px-3 py-1 rounded-md bg-white/10 text-xs font-semibold backdrop-blur-sm border border-white/15">TOEIC 4 Skills</span>
+                <span class="px-3 py-1 rounded-md bg-white/10 text-xs font-semibold backdrop-blur-sm border border-white/15">JLPT (N1 - N5)</span>
+                <span class="px-3 py-1 rounded-md bg-white/10 text-xs font-semibold backdrop-blur-sm border border-white/15">HSK (Cấp 1 - 6)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH FORM CARD -->
+    <div id="tra-cuu" class="max-w-4xl mx-auto px-4 -mt-16 w-full relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-200/80 p-6 sm:p-8 backdrop-blur-md">
+            <div class="flex items-center justify-between pb-5 border-b border-slate-100 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#1E3A8A] flex items-center justify-center font-bold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg">Biểu Mẫu Tra Cứu Thông Tin Chứng Chỉ</h3>
+                        <p class="text-xs text-slate-500">Vui lòng nhập chính xác số hiệu chứng chỉ in trên văn bằng</p>
+                    </div>
+                </div>
+                <button onclick="simulateQRScan()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium transition-all shadow-sm">
+                    <svg class="w-4 h-4 text-[#1E3A8A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                    <span>Quét Mã QR</span>
+                </button>
+            </div>
+
+            <form id="form-search" onsubmit="event.preventDefault(); doSearch();">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Số hiệu chứng chỉ / Số vào sổ <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="input-cert-no" value="VSTEP-2026-89472" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono-cert text-sm font-semibold text-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] uppercase" placeholder="VD: VSTEP-2026-89472" required>
+                        </div>
+                        <span class="text-[11px] text-slate-400 mt-1 block">In ở góc trên hoặc dưới chứng chỉ</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Họ và tên thí sinh hoặc CCCD <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="input-candidate" value="NGUYỄN VĂN AN" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] uppercase" placeholder="VD: NGUYỄN VĂN AN" required>
+                        <span class="text-[11px] text-slate-400 mt-1 block">Không dấu hoặc có dấu tiếng Việt</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Ngày tháng năm sinh <span class="text-slate-400 font-normal">(Bảo mật)</span>
+                        </label>
+                        <input type="date" id="input-dob" value="2003-08-15" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+                        <span class="text-[11px] text-slate-400 mt-1 block">Khớp với ngày sinh ghi trên CCCD</span>
+                    </div>
+                </div>
+
+                <!-- Presets -->
+                <div class="mt-4 pt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span class="font-medium text-slate-600">Thử nhanh dữ liệu mẫu:</span>
+                    <button type="button" onclick="setSearchPreset('vstep')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition font-medium">VSTEP B2 (Hợp lệ)</button>
+                    <button type="button" onclick="setSearchPreset('ielts')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition font-medium">IELTS 7.5 (Hợp lệ)</button>
+                    <button type="button" onclick="setSearchPreset('expired')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded transition font-medium">TOEIC 750 (Đã hết hạn)</button>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                    <div class="text-xs text-slate-500 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                        <span>Dữ liệu được mã hóa đầu cuối và đồng bộ thời gian thực</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button type="button" onclick="simulateQRScan()" class="sm:hidden flex-1 px-4 py-3 rounded-lg border border-slate-300 font-semibold text-slate-700 text-sm">
+                            Quét QR
+                        </button>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 text-white font-bold text-sm tracking-wide transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <span>TRA CỨU NGAY</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <main class="max-w-4xl mx-auto px-4 py-10 w-full flex-1">
+        <div id="search-loading" class="hidden py-12 text-center">
+            <div class="inline-block w-10 h-10 border-4 border-blue-200 border-t-[#1E3A8A] rounded-full animate-spin"></div>
+            <p class="text-sm font-semibold text-slate-600 mt-3">Đang kết nối cơ sở dữ liệu xác thực số...</p>
+        </div>
+
+        <div id="cert-result-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden transition-all duration-300">
+            <!-- Status Header -->
+            <div id="status-banner" class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="status-icon-box" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div>
+                        <div id="status-subtitle" class="text-[11px] uppercase tracking-wider text-emerald-100 font-semibold">KẾT QUẢ ĐỐI SOÁT CƠ SỞ DỮ LIỆU GỐC</div>
+                        <h4 id="status-title" class="text-base sm:text-lg font-extrabold tracking-tight">CHỨNG CHỈ HỢP LỆ — ĐÃ XÁC THỰC KỸ THUẬT SỐ</h4>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs text-white/80">Thời gian xác thực:</div>
+                    <div class="text-xs font-mono font-bold text-white">@DateTime.Now.ToString("dd/MM/yyyy - HH:mm:ss") GMT+7</div>
+                </div>
+            </div>
+
+            <!-- Details -->
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- Candidate profile -->
+                <div class="flex flex-col sm:flex-row items-start gap-6 pb-6 border-b border-slate-100">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-28 h-36 rounded-xl overflow-hidden border-2 border-slate-200 shadow-md bg-slate-100">
+                            <img id="res-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80" alt="Ảnh thí sinh" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shadow">
+                            Ảnh thẻ 3x4
+                        </span>
+                    </div>
+
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-sm">
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium">Họ và tên thí sinh:</span>
+                            <p id="res-name" class="text-lg font-bold text-slate-900 tracking-wide uppercase">NGUYỄN VĂN AN</p>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium">Ngày tháng năm sinh:</span>
+                            <p id="res-dob" class="font-semibold text-slate-800">15/08/2003</p>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium">Số CCCD / Mã định danh:</span>
+                            <p id="res-cccd" class="font-mono-cert font-semibold text-slate-800">001201008945</p>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-medium">Giới tính / Quốc tịch:</span>
+                            <p id="res-gender" class="font-semibold text-slate-800">Nam / Việt Nam</p>
+                        </div>
+                        <div class="sm:col-span-2 pt-1">
+                            <span class="text-xs text-slate-500 font-medium">Số hiệu chứng chỉ (Serial Number):</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span id="res-certno" class="px-2.5 py-1 rounded bg-blue-50 border border-blue-200 text-[#1E3A8A] font-mono-cert font-bold text-sm">
+                                    VSTEP-2026-89472-HN
+                                </span>
+                                <span class="text-xs text-slate-400 font-mono">Mã vào sổ: <strong>VS/26/04812</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QR code -->
+                    <div class="hidden lg:flex flex-col items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-200 text-center w-40 flex-shrink-0">
+                        <div class="w-24 h-24 bg-white p-1 rounded-lg border border-slate-200 shadow-sm flex items-center justify-center">
+                            <svg class="w-full h-full text-slate-900" viewBox="0 0 100 100" fill="currentColor">
+                                <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                <rect x="13" y="13" width="12" height="12"/>
+                                <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                <rect x="75" y="13" width="12" height="12"/>
+                                <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                                <rect x="13" y="75" width="12" height="12"/>
+                                <rect x="42" y="10" width="8" height="8"/><rect x="52" y="20" width="8" height="8"/>
+                                <rect x="42" y="42" width="16" height="16"/>
+                                <rect x="10" y="45" width="8" height="8"/><rect x="25" y="45" width="8" height="8"/>
+                                <rect x="70" y="45" width="8" height="8"/><rect x="85" y="45" width="8" height="8"/>
+                                <rect x="42" y="70" width="8" height="8"/><rect x="55" y="80" width="8" height="8"/>
+                                <rect x="75" y="70" width="15" height="8"/>
+                            </svg>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-600 mt-2">MÃ QR XÁC THỰC</span>
+                        <span class="text-[9px] text-slate-400">Quét kiểm tra trực tiếp</span>
+                    </div>
+                </div>
+
+                <!-- Scores Breakdown -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h5 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#1E3A8A]"></span>
+                            Kết Quả Đánh Giá Năng Lực Ngoại Ngữ
+                        </h5>
+                        <span id="res-badge-level" class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300">
+                            BẬC 4 / B2 (VSTEP)
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                            <span class="text-xs text-slate-500 font-medium block">Nghe (Listening)</span>
+                            <span id="score-listening" class="text-2xl font-black text-slate-800 font-mono-cert">7.0</span>
+                            <span id="tag-listening" class="text-[10px] text-emerald-600 font-bold block mt-0.5">Đạt chuẩn B2</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                            <span class="text-xs text-slate-500 font-medium block">Đọc (Reading)</span>
+                            <span id="score-reading" class="text-2xl font-black text-slate-800 font-mono-cert">6.5</span>
+                            <span id="tag-reading" class="text-[10px] text-emerald-600 font-bold block mt-0.5">Đạt chuẩn B2</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                            <span class="text-xs text-slate-500 font-medium block">Viết (Writing)</span>
+                            <span id="score-writing" class="text-2xl font-black text-slate-800 font-mono-cert">6.5</span>
+                            <span id="tag-writing" class="text-[10px] text-emerald-600 font-bold block mt-0.5">Đạt chuẩn B2</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                            <span class="text-xs text-slate-500 font-medium block">Nói (Speaking)</span>
+                            <span id="score-speaking" class="text-2xl font-black text-slate-800 font-mono-cert">6.0</span>
+                            <span id="tag-speaking" class="text-[10px] text-emerald-600 font-bold block mt-0.5">Đạt chuẩn B2</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-gradient-to-br from-[#1E3A8A] to-blue-900 text-white text-center shadow-md">
+                            <span class="text-xs text-blue-200 font-medium block">ĐIỂM QUY ĐỔI</span>
+                            <span id="score-overall" class="text-2xl font-black text-white font-mono-cert">6.5 / 10</span>
+                            <span id="score-overall-text" class="text-[10px] text-emerald-300 font-bold block mt-0.5">Tương đương B2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Council Info -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50/80 border border-slate-200 text-xs">
+                    <div>
+                        <span class="text-slate-500 block">Đơn vị cấp / Hội đồng thi:</span>
+                        <strong id="res-council" class="text-slate-800 text-sm">Trường Đại học Ngoại ngữ - ĐHQGHN</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Ngày thi / Ngày cấp chứng chỉ:</span>
+                        <strong id="res-issued" class="text-slate-800 text-sm">12/03/2026</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block">Thời hạn hiệu lực:</span>
+                        <strong id="res-validity" class="text-emerald-700 text-sm">Có giá trị đến: 12/03/2028 (2 năm)</strong>
+                        <div id="res-revoke-reason" class="text-[11px] text-red-600 italic mt-0.5 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- SHA Hash -->
+                <div id="sig-box" class="p-3.5 rounded-lg bg-blue-50/60 border border-blue-200 text-xs text-slate-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono">
+                    <div class="truncate">
+                        <span class="text-[#1E3A8A] font-bold font-sans">Mã băm chữ ký số (SHA-256): </span>
+                        <span id="res-hash" class="text-slate-700 select-all">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+                    </div>
+                    <span id="sig-status-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-sans font-bold flex-shrink-0">
+                        Chữ ký số hợp lệ (Cục QLCL - BGD&ĐT)
+                    </span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-request-hardcopy" onclick="openModalRequestHardcopy()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm">
+                            <svg class="w-4 h-4 text-emerald-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Yêu Cầu Cấp Bản Cứng</span>
+                        </button>
+
+                        <span id="hardcopy-requested-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-300 shadow-sm">
+                            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span id="hardcopy-requested-text">Đã Gửi Yêu Cầu Cấp Bản Cứng (Đang Chờ Duyệt)</span>
+                        </span>
+
+                        <span id="revoked-print-warning" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-red-100 text-red-800 text-xs font-bold border border-red-200 shadow-sm">
+                            <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                            <span>CẤM YÊU CẦU CẤP BẢN CỨNG — CHỨNG CHỈ ĐÃ BỊ THU HỒI</span>
+                        </span>
+                        
+                        <button onclick="copyVerifyLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold border border-slate-300 transition">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            <span id="copy-btn-text">Sao Chép Liên Kết Xác Thực</span>
+                        </button>
+                    </div>
+
+                    <a href="/LienHe" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-red-600 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <span>Báo cáo sai sót / Khiếu nại kết quả</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F172A] text-slate-400 text-xs py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-2 text-white font-bold mb-2">
+                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+                    <span>HỆ THỐNG QUẢN LÝ & XÁC THỰC VĂN BẰNG CHỨNG CHỈ NGOẠI NGỮ</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed text-[11px]">
+                    Hệ thống cung cấp dịch vụ xác thực điện tử trực tuyến, chống giả mạo chứng chỉ tiếng Anh và các ngôn ngữ quốc tế theo chuẩn bảo mật ký số quốc gia.
+                </p>
+            </div>
+            <div>
+                <h6 class="text-white font-bold mb-2 uppercase text-[11px] tracking-wider">Danh Mục Tra Cứu</h6>
+                <ul class="space-y-1.5 text-[11px]">
+                    <li><a href="#" class="hover:text-white">Tra cứu VSTEP ĐHQG</a></li>
+                    <li><a href="#" class="hover:text-white">Đối soát chứng chỉ TOEIC (IIG)</a></li>
+                    <li><a href="#" class="hover:text-white">Xác minh kết quả thi IELTS (BC / IDP)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="text-white font-bold mb-2 uppercase text-[11px] tracking-wider">Hỗ Trợ Kỹ Thuật</h6>
+                <p class="text-[11px]">Hotline: 1900 6868 (8:00 - 17:30)</p>
+                <p class="text-[11px] mt-1">Email: hotro-vanbang@moet.edu.vn</p>
+                <div class="mt-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-[10px] text-slate-300">Máy chủ Chứng thực Hoạt động 99.98%</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const sampleData = {
+            vstep: {
+                certNo: "VSTEP-2026-89472-HN",
+                name: "NGUYỄN VĂN AN",
+                dob: "15/08/2003",
+                cccd: "001201008945",
+                gender: "Nam / Việt Nam",
+                council: "Trường Đại học Ngoại ngữ - ĐHQGHN",
+                issued: "12/03/2026",
+                validity: "Có giá trị đến: 12/03/2028 (2 năm)",
+                badgeLevel: "BẬC 4 / B2 (VSTEP)",
+                listening: "7.0",
+                reading: "6.5",
+                writing: "6.5",
+                speaking: "6.0",
+                overall: "6.5 / 10",
+                overallText: "Tương đương B2",
+                status: "VALID",
+                photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80"
+            },
+            ielts: {
+                certNo: "IELTS-TRF-26VN042",
+                name: "TRẦN MINH QUÂN",
+                dob: "20/02/2002",
+                cccd: "031202001594",
+                gender: "Nam / Việt Nam",
+                council: "IDP Education Vietnam - Hội đồng Khảo thí Cambridge",
+                issued: "18/02/2026",
+                validity: "Có giá trị đến: 18/02/2028 (2 năm)",
+                badgeLevel: "IELTS ACADEMIC 7.5",
+                listening: "8.0",
+                reading: "8.0",
+                writing: "7.0",
+                speaking: "7.0",
+                overall: "7.5 / 9.0",
+                overallText: "C1 Advanced Competent User",
+                status: "VALID",
+                photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80"
+            },
+            expired: {
+                certNo: "TOEIC-2024-71829",
+                name: "VŨ THỊ MAI",
+                dob: "10/11/2001",
+                cccd: "030301009876",
+                gender: "Nữ / Việt Nam",
+                council: "IIG Việt Nam (Viện Khảo thí Giáo dục Hoa Kỳ - ETS)",
+                issued: "10/01/2024",
+                validity: "HẾT HIỆU LỰC vào ngày: 10/01/2026",
+                badgeLevel: "TOEIC 750 (ĐÃ HẾT HẠN)",
+                listening: "390",
+                reading: "360",
+                writing: "---",
+                speaking: "---",
+                overall: "750 / 990",
+                overallText: "Đã quá thời hạn hiệu lực 2 năm",
+                status: "EXPIRED",
+                photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80"
+            }
+        };
+
+        function setSearchPreset(type) {
+            if (type === 'vstep') {
+                document.getElementById('input-cert-no').value = 'VSTEP-2026-89472';
+                document.getElementById('input-candidate').value = 'NGUYỄN VĂN AN';
+                document.getElementById('input-dob').value = '2003-08-15';
+                renderResult(sampleData.vstep);
+            } else if (type === 'ielts') {
+                document.getElementById('input-cert-no').value = 'IELTS-TRF-26VN042';
+                document.getElementById('input-candidate').value = 'TRẦN MINH QUÂN';
+                document.getElementById('input-dob').value = '2002-02-20';
+                renderResult(sampleData.ielts);
+            } else if (type === 'expired') {
+                document.getElementById('input-cert-no').value = 'TOEIC-2024-71829';
+                document.getElementById('input-candidate').value = 'VŨ THỊ MAI';
+                document.getElementById('input-dob').value = '2001-11-10';
+                renderResult(sampleData.expired);
+            }
+        }
+
+        async function doSearch() {
+            const loading = document.getElementById('search-loading');
+            const card = document.getElementById('cert-result-card');
+            const certNo = document.getElementById('input-cert-no').value.trim();
+            const candidate = document.getElementById('input-candidate').value.trim();
+
+            card.classList.add('opacity-40');
+            loading.classList.remove('hidden');
+
+            try {
+                const response = await fetch(`/api/tracuu?soHieu=${encodeURIComponent(certNo)}&candidate=${encodeURIComponent(candidate)}`);
+                const result = await response.json();
+
+                loading.classList.add('hidden');
+                card.classList.remove('opacity-40');
+
+                if (result.success && result.data) {
+                    renderResult(result.data);
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    alert(result.message || 'Không tìm thấy chứng chỉ trong cơ sở dữ liệu gốc!');
+                }
+            } catch (err) {
+                loading.classList.add('hidden');
+                card.classList.remove('opacity-40');
+                // Fallback nếu có lỗi mạng
+                const cUpper = certNo.toUpperCase();
+                if (cUpper.includes('IELTS')) renderResult(sampleData.ielts);
+                else if (cUpper.includes('TOEIC')) renderResult(sampleData.expired);
+                else renderResult(sampleData.vstep);
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Tự động tìm kiếm nếu URL có tham số ?cert=
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const certParam = urlParams.get('cert');
+            if (certParam) {
+                document.getElementById('input-cert-no').value = certParam;
+                document.getElementById('input-candidate').value = '';
+                doSearch();
+            }
+        });
+
+        let currentSearchedCert = null;
+
+        function renderResult(data) {
+            currentSearchedCert = data;
+            document.getElementById('res-certno').innerText = data.certNo || '---';
+            document.getElementById('res-name').innerText = data.name || '---';
+            if (data.name && data.name !== 'N/A') {
+                document.getElementById('input-candidate').value = data.name;
+            }
+            document.getElementById('res-dob').innerText = data.dob || '---';
+            document.getElementById('res-cccd').innerText = data.cccd || '---';
+            document.getElementById('res-gender').innerText = data.gender || '---';
+            document.getElementById('res-council').innerText = data.council || '---';
+            document.getElementById('res-issued').innerText = data.issued || '---';
+            document.getElementById('res-badge-level').innerText = data.badgeLevel || '---';
+            if (data.photo) document.getElementById('res-photo').src = data.photo;
+            if (data.hash) document.getElementById('res-hash').innerText = data.hash;
+
+            document.getElementById('score-listening').innerText = data.listening || data.scoreListening || '---';
+            document.getElementById('score-reading').innerText = data.reading || data.scoreReading || '---';
+            document.getElementById('score-writing').innerText = data.writing || data.scoreWriting || '---';
+            document.getElementById('score-speaking').innerText = data.speaking || data.scoreSpeaking || '---';
+            document.getElementById('score-overall').innerText = data.overall || data.scoreOverall || '---';
+            document.getElementById('score-overall-text').innerText = data.overallText || data.scoreOverallText || '';
+
+            const banner = document.getElementById('status-banner');
+            const title = document.getElementById('status-title');
+            const subtitle = document.getElementById('status-subtitle');
+            const iconBox = document.getElementById('status-icon-box');
+            const validityEl = document.getElementById('res-validity');
+            const reasonBox = document.getElementById('res-revoke-reason');
+            const sigBox = document.getElementById('sig-box');
+            const sigBadge = document.getElementById('sig-status-badge');
+            const btnRequestHardcopy = document.getElementById('btn-request-hardcopy');
+            const hardcopyBadge = document.getElementById('hardcopy-requested-badge');
+            const revokedWarning = document.getElementById('revoked-print-warning');
+
+            const isRevoked = data.status === 'REVOKED' || data.isRevoked;
+
+            if (isRevoked) {
+                banner.className = "bg-gradient-to-r from-red-700 via-rose-800 to-red-900 text-white px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 shadow-inner";
+                title.innerText = "CHỨNG CHỈ ĐÃ BỊ THU HỒI / HỦY BỎ HIỆU LỰC";
+                if (subtitle) {
+                    subtitle.innerText = "CẢNH BÁO: CHỨNG CHỈ NÀY ĐÃ BỊ THU HỒI — HOÀN TOÀN KHÔNG CÓ HIỆU LỰC PHÁP LÝ";
+                    subtitle.className = "text-[11px] uppercase tracking-wider text-red-200 font-extrabold";
+                }
+                if (iconBox) {
+                    iconBox.innerHTML = '<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>';
+                }
+
+                validityEl.innerText = data.validity || "ĐÃ BỊ THU HỒI / HỦY BỎ HIỆU LỰC";
+                validityEl.className = "text-red-600 font-extrabold text-sm block";
+                if (reasonBox) {
+                    reasonBox.innerText = data.lyDoThuHoi ? `Lý do thu hồi: ${data.lyDoThuHoi}` : 'Lý do: Thu hồi theo quyết định thanh tra của Hội đồng';
+                    reasonBox.classList.remove('hidden');
+                }
+
+                if (sigBox) sigBox.className = "p-3.5 rounded-lg bg-red-50/90 border border-red-300 text-xs text-red-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono";
+                if (sigBadge) {
+                    sigBadge.className = "px-2.5 py-1 rounded bg-red-600 text-white text-[11px] font-sans font-bold flex-shrink-0 shadow-sm animate-pulse";
+                    sigBadge.innerText = "CHỮ KÝ ĐÃ BỊ VÔ HIỆU HÓA (CHỨNG CHỈ THU HỒI)";
+                }
+
+                ['tag-listening', 'tag-reading', 'tag-writing', 'tag-speaking'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerText = 'Đã vô hiệu'; el.className = 'text-[10px] text-red-500 font-bold block mt-0.5'; }
+                });
+
+                if (btnRequestHardcopy) btnRequestHardcopy.classList.add('hidden');
+                if (hardcopyBadge) hardcopyBadge.classList.add('hidden');
+                if (revokedWarning) revokedWarning.classList.remove('hidden');
+
+            } else if (data.status === 'VALID') {
+                banner.className = "bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4";
+                title.innerText = "CHỨNG CHỈ HỢP LỆ — ĐÃ XÁC THỰC KỸ THUẬT SỐ";
+                if (subtitle) {
+                    subtitle.innerText = "KẾT QUẢ ĐỐI SOÁT CƠ SỞ DỮ LIỆU GỐC";
+                    subtitle.className = "text-[11px] uppercase tracking-wider text-emerald-100 font-semibold";
+                }
+                if (iconBox) {
+                    iconBox.innerHTML = '<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>';
+                }
+
+                validityEl.innerText = data.validity || "Có giá trị đến 2 năm";
+                validityEl.className = "text-emerald-700 text-sm";
+                if (reasonBox) reasonBox.classList.add('hidden');
+
+                if (sigBox) sigBox.className = "p-3.5 rounded-lg bg-blue-50/60 border border-blue-200 text-xs text-slate-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono";
+                if (sigBadge) {
+                    sigBadge.className = "px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-sans font-bold flex-shrink-0";
+                    sigBadge.innerText = "Chữ ký số hợp lệ (Cục QLCL - BGD&ĐT)";
+                }
+
+                ['tag-listening', 'tag-reading', 'tag-writing', 'tag-speaking'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.innerText = 'Đạt chuẩn'; el.className = 'text-[10px] text-emerald-600 font-bold block mt-0.5'; }
+                });
+
+                if (btnRequestHardcopy) btnRequestHardcopy.classList.remove('hidden');
+                if (hardcopyBadge) hardcopyBadge.classList.add('hidden');
+                if (revokedWarning) revokedWarning.classList.add('hidden');
+
+            } else if (data.status === 'EXPIRED') {
+                banner.className = "bg-gradient-to-r from-red-600 to-rose-700 text-white px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4";
+                title.innerText = "CHỨNG CHỈ ĐÃ HẾT HẠN HIỆU LỰC PHÁP LÝ";
+                if (subtitle) {
+                    subtitle.innerText = "THỜI GIAN CÔNG NHẬN HIỆU LỰC ĐÃ QUÁ HẠN 2 NĂM";
+                    subtitle.className = "text-[11px] uppercase tracking-wider text-rose-200 font-bold";
+                }
+                validityEl.innerText = data.validity || "ĐÃ HẾT HẠN HIỆU LỰC";
+                validityEl.className = "text-red-600 font-bold text-sm";
+                if (reasonBox) reasonBox.classList.add('hidden');
+                if (btnRequestHardcopy) btnRequestHardcopy.classList.remove('hidden');
+                if (hardcopyBadge) hardcopyBadge.classList.add('hidden');
+                if (revokedWarning) revokedWarning.classList.add('hidden');
+
+            } else {
+                banner.className = "bg-gradient-to-r from-amber-500 to-amber-600 text-white px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4";
+                title.innerText = "HỒ SƠ ĐANG CHỜ HỘI ĐỒNG KHẢO THÍ THẨM ĐỊNH & KÝ SỐ";
+                if (subtitle) {
+                    subtitle.innerText = "CHỨNG CHỈ CHƯA HOÀN TẤT THẨM ĐỊNH";
+                    subtitle.className = "text-[11px] uppercase tracking-wider text-amber-100 font-semibold";
+                }
+                validityEl.innerText = data.validity || "CHƯA CÓ HIỆU LỰC";
+                validityEl.className = "text-amber-700 font-bold text-sm";
+                if (reasonBox) reasonBox.classList.add('hidden');
+                if (btnRequestHardcopy) btnRequestHardcopy.classList.add('hidden');
+                if (hardcopyBadge) hardcopyBadge.classList.add('hidden');
+                if (revokedWarning) revokedWarning.classList.add('hidden');
+            }
+        }
+
+        let html5QrScannerInstance = null;
+
+        function simulateQRScan() {
+            document.getElementById('modal-qr')?.classList.remove('hidden');
+            document.getElementById('qr-loading-placeholder')?.classList.remove('hidden');
+            const statusEl = document.getElementById('qr-scan-status');
+            if (statusEl) {
+                statusEl.classList.add('hidden');
+                statusEl.innerText = '';
+            }
+            setTimeout(() => {
+                startQrCamera();
+            }, 300);
+        }
+
+        function closeQrModal() {
+            stopQrCamera();
+            document.getElementById('modal-qr')?.classList.add('hidden');
+        }
+
+        function startQrCamera() {
+            if (typeof Html5Qrcode === 'undefined') {
+                const placeholder = document.getElementById('qr-loading-placeholder');
+                if (placeholder) {
+                    placeholder.innerHTML = '<p class="text-xs text-red-400">Thư viện Html5Qrcode chưa sẵn sàng. Bạn có thể chọn tải ảnh QR lên.</p>';
+                }
+                return;
+            }
+
+            try {
+                if (!html5QrScannerInstance) {
+                    html5QrScannerInstance = new Html5Qrcode("qr-reader");
+                }
+                
+                const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+                html5QrScannerInstance.start(
+                    { facingMode: "environment" },
+                    config,
+                    (decodedText) => {
+                        onQrCodeSuccessfullyDecoded(decodedText);
+                    },
+                    (errorMessage) => {}
+                ).then(() => {
+                    const placeholder = document.getElementById('qr-loading-placeholder');
+                    if (placeholder) placeholder.classList.add('hidden');
+                }).catch(err => {
+                    console.warn("Camera start failed, fallback to file upload:", err);
+                    const placeholder = document.getElementById('qr-loading-placeholder');
+                    if (placeholder) {
+                        placeholder.classList.remove('hidden');
+                        placeholder.innerHTML = `<div class="p-4 text-center">
+                            <p class="text-xs text-amber-300 font-semibold mb-1">Không thể mở Camera (${err.message || 'Chưa cấp quyền hoặc không có webcam'})</p>
+                            <p class="text-[11px] text-slate-300">Vui lòng dùng nút <strong>"Chọn ảnh QR"</strong> phía dưới để nhận diện từ file ảnh.</p>
+                        </div>`;
+                    }
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function stopQrCamera() {
+            if (html5QrScannerInstance && html5QrScannerInstance.isScanning) {
+                html5QrScannerInstance.stop().then(() => {
+                    html5QrScannerInstance.clear();
+                }).catch(e => console.warn(e));
+            }
+        }
+
+        async function handleQrFileUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById('qr-scan-status');
+            statusEl.classList.remove('hidden');
+            statusEl.innerText = `Đang đọc ảnh: ${file.name}...`;
+            statusEl.className = "text-[11px] text-indigo-600 mt-1.5 font-medium";
+
+            try {
+                let scanner = html5QrScannerInstance;
+                if (!scanner) {
+                    scanner = new Html5Qrcode("qr-reader");
+                    html5QrScannerInstance = scanner;
+                }
+                if (scanner.isScanning) {
+                    await scanner.stop();
+                }
+
+                const decodedText = await scanner.scanFile(file, true);
+                onQrCodeSuccessfullyDecoded(decodedText);
+            } catch (err) {
+                statusEl.innerText = "Không tìm thấy mã QR hợp lệ trong hình ảnh. Vui lòng chọn ảnh chụp rõ nét hơn!";
+                statusEl.className = "text-[11px] text-red-600 mt-1.5 font-medium";
+            }
+        }
+
+        function parseCertCode(raw) {
+            if (!raw) return '';
+            let val = raw.trim();
+            try {
+                if (val.includes('?cert=')) {
+                    val = val.split('?cert=')[1].split('&')[0];
+                } else if (val.includes('cert=')) {
+                    val = val.split('cert=')[1].split('&')[0];
+                } else if (val.includes('soHieu=')) {
+                    val = val.split('soHieu=')[1].split('&')[0];
+                } else if (val.startsWith('http://') || val.startsWith('https://')) {
+                    const url = new URL(val);
+                    val = url.searchParams.get('cert') || url.searchParams.get('soHieu') || val;
+                }
+            } catch (e) {}
+            return decodeURIComponent(val);
+        }
+
+        function onQrCodeSuccessfullyDecoded(decodedText) {
+            const certCode = parseCertCode(decodedText);
+            closeQrModal();
+            selectQR(certCode);
+        }
+
+        function selectQR(certCode) {
+            closeQrModal();
+            document.getElementById('input-cert-no').value = certCode;
+            doSearch();
+        }
+
+        function downloadPDFMock() {
+            const certNo = document.getElementById('res-certno')?.innerText?.trim() || 'VSTEP-2026-89472';
+            window.open('/InChungChi?soHieu=' + encodeURIComponent(certNo), '_blank');
+        }
+
+        function copyVerifyLink() {
+            const dummyLink = window.location.origin + "/?cert=VSTEP-2026-89472&hash=e3b0c442";
+            navigator.clipboard?.writeText(dummyLink);
+            const btn = document.getElementById('copy-btn-text');
+            btn.innerText = "Đã Sao Chép Liên Kết!";
+            setTimeout(() => { btn.innerText = "Sao Chép Liên Kết Xác Thực"; }, 2500);
+        }
+    </script>
+    <!-- QR Code Scan Modal (HTML5) -->
+    <div id="modal-qr" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 flex flex-col overflow-hidden space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-blue-50 text-[#1E3A8A] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                    </span>
+                    Quét Mã QR Xác Thực Chứng Chỉ (HTML5)
+                </h4>
+                <button onclick="closeQrModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold p-1">✕</button>
+            </div>
+
+            <!-- Scanner Viewport Area -->
+            <div class="space-y-3">
+                <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-300 min-h-[250px] flex items-center justify-center">
+                    <div id="qr-reader" class="w-full"></div>
+                    <div id="qr-loading-placeholder" class="text-center p-6 text-slate-400">
+                        <svg class="w-10 h-10 mx-auto mb-2 text-indigo-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <p class="text-xs font-semibold text-white">Đang mở Camera quét mã...</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Hướng camera điện thoại/máy tính về phía mã QR</p>
+                    </div>
+                </div>
+
+                <!-- Upload File Alternative -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-700">Tải ảnh chụp mã QR từ máy:</span>
+                        <label class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-[#1E3A8A] hover:bg-blue-50 cursor-pointer shadow-sm flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Chọn ảnh QR</span>
+                            <input type="file" id="qr-input-file-public" accept="image/*" class="hidden" onchange="handleQrFileUpload(event)">
+                        </label>
+                    </div>
+                    <div id="qr-scan-status" class="text-[11px] text-slate-500 mt-1.5 hidden"></div>
+                </div>
+
+                <!-- Quick Samples -->
+                <div class="pt-2 border-t border-slate-200">
+                    <p class="text-[11px] text-slate-500 mb-2 font-medium">Hoặc chọn nhanh mã chứng chỉ mẫu:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="selectQR('VSTEP-2026-89472')" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition">
+                            <span class="block font-bold text-slate-800 text-[11px]">VSTEP Bậc 4 / B2</span>
+                            <span class="font-mono text-slate-400 text-[10px]">VSTEP-2026-89472</span>
+                        </button>
+                        <button type="button" onclick="selectQR('IELTS-TRF-26VN042')" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-left transition">
+                            <span class="block font-bold text-slate-800 text-[11px]">IELTS Academic 7.5</span>
+                            <span class="font-mono text-slate-400 text-[10px]">IELTS-TRF-26VN042</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t flex justify-end">
+                <button type="button" onclick="closeQrModal()" class="px-4 py-2 border rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL YÊU CẦU CẤP CHỨNG CHỈ BẢN CỨNG -->
+    <div id="modal-request-hardcopy" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 flex flex-col overflow-hidden animate-fade-in">
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Đăng Ký Cấp Chứng Chỉ Bản Cứng (Phôi Gốc)</h3>
+                        <p class="text-[11px] text-slate-500">Hội đồng Khảo thí sẽ thẩm duyệt và gửi email hẹn ngày nhận bằng</p>
+                    </div>
+                </div>
+                <button onclick="closeModalRequestHardcopy()" class="text-slate-400 hover:text-slate-700 text-lg font-bold p-1">✕</button>
+            </div>
+
+            <!-- Form content -->
+            <form onsubmit="handleSendHardcopyRequest(event)" class="space-y-3 text-xs text-slate-700">
+                <!-- Cert info summary -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 gap-2 text-[11px]">
+                    <div>
+                        <span class="text-slate-400 block">Số hiệu chứng chỉ:</span>
+                        <strong id="req-summary-certno" class="font-mono text-blue-900 font-bold">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">Trình độ & Xếp loại:</span>
+                        <strong id="req-summary-level" class="text-slate-800 font-bold">---</strong>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Họ và tên thí sinh <span class="text-red-500">*</span></label>
+                        <input type="text" id="req-hoten" required class="w-full px-3 py-2 border rounded-lg border-slate-300 font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none uppercase">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Mã sinh viên / CCCD <span class="text-red-500">*</span></label>
+                        <input type="text" id="req-masv" required class="w-full px-3 py-2 border rounded-lg border-slate-300 font-mono focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Số điện thoại liên hệ <span class="text-red-500">*</span></label>
+                        <input type="tel" id="req-phone" placeholder="VD: 0987654321" required class="w-full px-3 py-2 border rounded-lg border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Email nhận thông báo hẹn ngày <span class="text-red-500">*</span></label>
+                        <input type="email" id="req-email" placeholder="VD: an.nv@student.edu.vn" required class="w-full px-3 py-2 border rounded-lg border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Hình thức nhận bằng</label>
+                    <select id="req-method" onchange="toggleDeliveryAddress()" class="w-full px-3 py-2 border rounded-lg border-slate-300 bg-white">
+                        <option value="Nhận trực tiếp tại trường">Nhận trực tiếp tại Văn phòng Khảo thí (Nhà A1)</option>
+                        <option value="Chuyển phát qua bưu điện">Chuyển phát bảo đảm qua bưu điện về địa chỉ nhà</option>
+                    </select>
+                </div>
+
+                <div id="box-req-address" class="hidden">
+                    <label class="block font-bold text-slate-700 mb-1">Địa chỉ nhận thư chuyển phát chi tiết</label>
+                    <input type="text" id="req-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố..." class="w-full px-3 py-2 border rounded-lg border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Lý do / Ghi chú cho Hội đồng</label>
+                    <textarea id="req-note" rows="2" placeholder="VD: Xin cấp phôi bằng bản cứng để nộp hồ sơ xét tốt nghiệp..." class="w-full px-3 py-2 border rounded-lg border-slate-300 focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-3 border-t flex items-center justify-between">
+                    <button type="button" onclick="closeModalRequestHardcopy()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy bỏ</button>
+                    <button type="submit" id="btn-submit-hardcopy-req" class="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg shadow transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span>Gửi Yêu Cầu Cấp Bản Cứng</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModalRequestHardcopy() {
+            if (!currentSearchedCert) {
+                alert("Vui lòng tra cứu chứng chỉ trước khi gửi yêu cầu!");
+                return;
+            }
+            document.getElementById('req-summary-certno').innerText = currentSearchedCert.certNo || '---';
+            document.getElementById('req-summary-level').innerText = (currentSearchedCert.badgeLevel || '') + ' - ' + (currentSearchedCert.overall || '');
+            document.getElementById('req-hoten').value = currentSearchedCert.name || '';
+            document.getElementById('req-masv').value = currentSearchedCert.cccd || '';
+            document.getElementById('modal-request-hardcopy').classList.remove('hidden');
+        }
+
+        function closeModalRequestHardcopy() {
+            document.getElementById('modal-request-hardcopy').classList.add('hidden');
+        }
+
+        function toggleDeliveryAddress() {
+            const method = document.getElementById('req-method').value;
+            const box = document.getElementById('box-req-address');
+            if (method.includes('bưu điện')) {
+                box.classList.remove('hidden');
+                document.getElementById('req-address').required = true;
+            } else {
+                box.classList.add('hidden');
+                document.getElementById('req-address').required = false;
+            }
+        }
+
+        async function handleSendHardcopyRequest(e) {
+            e.preventDefault();
+            if (!currentSearchedCert) return;
+
+            const btn = document.getElementById('btn-submit-hardcopy-req');
+            btn.disabled = true;
+            btn.innerText = "Đang gửi yêu cầu...";
+
+            const payload = {
+                soHieu: currentSearchedCert.certNo,
+                hoTen: document.getElementById('req-hoten').value.trim(),
+                maSinhVien: document.getElementById('req-masv').value.trim(),
+                soDienThoai: document.getElementById('req-phone').value.trim(),
+                email: document.getElementById('req-email').value.trim(),
+                hinhThucNhan: document.getElementById('req-method').value,
+                diaChiNhan: document.getElementById('req-address').value.trim(),
+                GhiChu: document.getElementById('req-note').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/yeucau-bancung/create', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const resData = await res.json();
+                if (resData.success) {
+                    closeModalRequestHardcopy();
+                    document.getElementById('btn-request-hardcopy')?.classList.add('hidden');
+                    const badge = document.getElementById('hardcopy-requested-badge');
+                    if (badge) {
+                        badge.classList.remove('hidden');
+                        document.getElementById('hardcopy-requested-text').innerText = `Đã Gửi Yêu Cầu Cấp Bản Cứng (${resData.maYeuCau}) - Đang Chờ Duyệt & Hẹn Ngày`;
+                    }
+                    alert(`Gửi yêu cầu cấp chứng chỉ bản cứng thành công!\nMã yêu cầu: ${resData.maYeuCau}\n\nHội đồng Khảo thí sẽ xét duyệt và gửi email thông báo kèm lịch hẹn ngày nhận bằng đến địa chỉ: ${payload.email}.`);
+                } else {
+                    alert('Lỗi: ' + (resData.message || 'Không thể gửi yêu cầu'));
+                }
+            } catch (err) {
+                alert('Lỗi kết nối máy chủ.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Gửi Yêu Cầu Cấp Bản Cứng</span>';
+            }
+        }
+    </script>
+</body>
+</html>

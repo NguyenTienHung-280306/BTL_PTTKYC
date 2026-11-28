@@ -1,0 +1,100 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = QuanLyBangCapChungChi
+build_property.RootNamespace = QuanLyBangCapChungChi
+build_property.ProjectDir = E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/AuditLog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQXVkaXRMb2cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/CapBanCung.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ2FwQmFuQ3VuZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/ChungChi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ2h1bmdDaGkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/Excel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cRXhjZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/PhanQuyen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cUGhhblF1eWVuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Admin/ThiSinh.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVGhpU2luaC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/HuongDan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSHVvbmdEYW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/InChungChi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5DaHVuZ0NoaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/LienHe.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTGllbkhlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/QuyChe.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUXV5Q2hlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BTL_PTTKYC/QuanLyBangCapChungChi/QuanLyBangCapChungChi/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-37a6jm7wyq

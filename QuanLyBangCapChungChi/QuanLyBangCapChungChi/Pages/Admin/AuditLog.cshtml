@@ -1,0 +1,307 @@
+@page
+@model QuanLyBangCapChungChi.Pages.Admin.AuditLogModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Nhật Ký Hệ Thống (Audit Log) - Admin Portal";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; } .font-mono-cert { font-family: 'JetBrains Mono', monospace; }</style>
+</head>
+<body class="bg-[#F1F5F9] text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- SIDEBAR ĐỒNG BỘ CHUẨN -->
+    <aside class="w-full md:w-64 bg-[#0F172A] text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800 min-h-screen">
+        <div>
+            <!-- Sidebar Header with New Prestigious Logo Emblem -->
+            <div class="h-20 px-4 flex items-center gap-3 border-b border-slate-800/80 bg-slate-950/60">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0F172A] via-[#1E3A8A] to-[#2563EB] p-1.5 flex items-center justify-center text-white shadow-md shadow-blue-950/40 ring-1 ring-white/20 flex-shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" class="fill-blue-500/25 stroke-sky-300"/>
+                        <path d="M12 6.2l1.3 2.6 2.9.4-2.1 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2.1-2 2.9-.4 1.3-2.6z" class="fill-amber-400 stroke-amber-400" stroke-width="0.6"/>
+                        <path d="M8.5 13.8l2.2 2.2 4.8-4.8" class="stroke-white" stroke-width="2.2"/>
+                    </svg>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-[#0F172A] rounded-full flex items-center justify-center">
+                        <span class="w-1 h-1 bg-white rounded-full"></span>
+                    </span>
+                </div>
+                <div class="truncate">
+                    <h2 class="text-xs font-black text-white tracking-wider uppercase flex items-center gap-1.5">
+                        <span>ADMIN PORTAL</span>
+                        <span class="px-1.5 py-0.2 text-[9px] font-bold rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">v2.5</span>
+                    </h2>
+                    <span class="text-[10px] text-slate-400 font-medium block truncate">Quản Lý Văn Bằng Quốc Gia</span>
+                </div>
+            </div>
+
+            <!-- Profile Info Widget -->
+            <div class="p-3 mx-3 my-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-sm flex items-center gap-3">
+                <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xs shadow-inner flex-shrink-0">
+                    AD
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-900"></span>
+                </div>
+                <div class="truncate flex-1">
+                    <div class="text-xs font-bold text-white truncate">TS. Trần Quang Hưng</div>
+                    <div class="text-[10px] text-blue-400 font-medium truncate">Trưởng phòng Khảo thí</div>
+                </div>
+            </div>
+
+            <nav class="px-3 space-y-1 text-xs font-medium">
+                <div class="px-3 pt-2 pb-1 text-[10px] uppercase font-bold tracking-wider text-slate-400">Trung tâm điều hành</div>
+                <a href="/Admin" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span>Tổng quan (Dashboard)</span>
+                </a>
+                <a href="/Admin/ChungChi" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Quản lý chứng chỉ</span>
+                    </div>
+                </a>
+                <a href="/Admin/ThiSinh" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span>Quản lý thí sinh</span>
+                </a>
+                
+                <div class="px-3 pt-3 pb-1 text-[10px] uppercase font-bold tracking-wider text-slate-400">Nghiệp vụ văn bằng</div>
+                <a href="/Admin/CapBanCung" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Cấp chứng chỉ cứng</span>
+                    </div>
+                </a>
+                <a href="/Admin/Excel" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Nhập / Xuất Excel</span>
+                </a>
+                <a href="/Admin/AuditLog" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] text-white font-bold shadow-md shadow-blue-900/30 transition">
+                    <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Nhật ký hệ thống (Audit)</span>
+                </a>
+                <a href="/Admin/PhanQuyen" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Phân quyền người dùng</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-3 border-t border-slate-800">
+            <a href="/" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <span>&larr; Về Cổng Tra Cứu Công Khai</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        <header class="bg-white border-b border-slate-200 h-16 px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center gap-2">
+                <a href="/Admin" class="text-xs text-slate-500 hover:text-slate-800">Admin</a>
+                <span class="text-slate-400">/</span>
+                <span class="text-xs font-bold text-slate-900">Nhật ký hệ thống</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                    Ghi log thời gian thực
+                </span>
+            </div>
+        </header>
+
+        <main class="p-6 space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Nhật Ký Truy Vết Bảo Mật (Audit Log)</h2>
+                    <p class="text-xs text-slate-500">Ghi nhận liên tục toàn bộ thao tác duyệt, thu hồi, cấp mới chứng chỉ và quản lý tài khoản</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="loadAuditLogs()" class="px-3.5 py-2 border rounded-lg border-slate-300 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 shadow-sm flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>Làm mới nhật ký</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <input type="text" id="audit-search" oninput="loadAuditLogs()" placeholder="Tìm theo tài khoản, họ tên, hành động hoặc số hiệu..." class="px-3.5 py-2 border rounded-lg border-slate-300 text-xs w-full sm:w-96">
+                    <div class="text-xs text-slate-500 font-medium">
+                        Tổng cộng: <strong id="audit-count" class="text-slate-800">0</strong> sự kiện
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-50 text-slate-700 uppercase font-bold text-[11px] border-b border-slate-200">
+                            <tr>
+                                <th class="px-5 py-3.5">Thời Gian</th>
+                                <th class="px-5 py-3.5">Tài Khoản</th>
+                                <th class="px-5 py-3.5">Họ Tên Cán Bộ</th>
+                                <th class="px-5 py-3.5">Hành Động Nghiệp Vụ</th>
+                                <th class="px-5 py-3.5">Đối Tượng Tác Động</th>
+                                <th class="px-5 py-3.5">Địa Chỉ IP</th>
+                                <th class="px-5 py-3.5">Mã Băm Đối Soát</th>
+                                <th class="px-5 py-3.5 text-right">Chi Tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-table-body" class="divide-y divide-slate-100">
+                            <tr><td colspan="8" class="p-6 text-center text-slate-400">Đang tải nhật ký bảo mật từ SQLite...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT NHẬT KÝ -->
+    <div id="modal-audit-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">Chi Tiết Sự Kiện Nhật Ký Bảo Mật</h3>
+                </div>
+                <button onclick="closeModalDetail()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Thời gian ghi nhận</span>
+                        <strong id="d-time" class="text-slate-800 font-mono">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Địa chỉ IP truy cập</span>
+                        <strong id="d-ip" class="text-slate-800 font-mono">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Tài khoản thực hiện</span>
+                        <strong id="d-user" class="text-blue-900 font-mono font-bold">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10px]">Họ tên cán bộ</span>
+                        <strong id="d-fullname" class="text-slate-900 font-bold">---</strong>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-slate-500 font-semibold block mb-1">Hành động nghiệp vụ:</span>
+                    <div id="d-action" class="font-bold text-sm text-[#1E3A8A]">---</div>
+                </div>
+
+                <div>
+                    <span class="text-slate-500 font-semibold block mb-1">Đối tượng tác động:</span>
+                    <div id="d-target" class="font-mono-cert font-bold text-slate-800 bg-blue-50 border border-blue-200 rounded px-2.5 py-1 inline-block">---</div>
+                </div>
+
+                <div>
+                    <span class="text-slate-500 font-semibold block mb-1">Nội dung chi tiết thao tác:</span>
+                    <div id="d-content" class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 leading-relaxed font-sans">
+                        ---
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-slate-500 font-semibold block mb-1">Mã băm toàn vẹn (SHA-256 đối soát):</span>
+                    <div id="d-hash" class="p-2 bg-slate-900 text-emerald-400 font-mono text-[11px] rounded-lg break-all select-all">
+                        ---
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t flex justify-end">
+                <button onclick="closeModalDetail()" class="px-5 py-2 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-900 text-xs shadow-sm">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cachedLogs = [];
+
+        function closeModalDetail() {
+            document.getElementById('modal-audit-detail').classList.add('hidden');
+        }
+
+        function viewAuditDetail(id) {
+            const log = cachedLogs.find(l => l.id === id);
+            if (!log) return;
+            document.getElementById('d-time').innerText = log.thoiGian;
+            document.getElementById('d-ip').innerText = log.diaChiIp || '127.0.0.1';
+            document.getElementById('d-user').innerText = log.tenDangNhap;
+            document.getElementById('d-fullname').innerText = log.hoTen || log.tenDangNhap;
+            document.getElementById('d-action').innerText = log.hanhDong;
+            document.getElementById('d-target').innerText = log.doiTuong || 'Hệ thống';
+            document.getElementById('d-content').innerText = log.chiTiet || 'Không có mô tả thêm.';
+            document.getElementById('d-hash').innerText = log.maHash || 'SHA256-AUTHENTICATED';
+            document.getElementById('modal-audit-detail').classList.remove('hidden');
+        }
+
+        async function loadAuditLogs() {
+            const tbody = document.getElementById('audit-table-body');
+            const search = document.getElementById('audit-search')?.value || '';
+
+            try {
+                const res = await fetch(`/api/audit/all?search=${encodeURIComponent(search)}`);
+                const list = await res.json();
+                cachedLogs = list;
+                document.getElementById('audit-count').innerText = list.length;
+
+                if (!list || list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Không tìm thấy bản ghi nhật ký nào.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = list.map(l => {
+                    let actionBadge = 'bg-slate-100 text-slate-800 border-slate-200';
+                    const act = (l.hanhDong || '').toLowerCase();
+                    if (act.includes('ký số') || act.includes('cấp') || act.includes('duyệt')) {
+                        actionBadge = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                    } else if (act.includes('thu hồi') || act.includes('hủy') || act.includes('khóa')) {
+                        actionBadge = 'bg-red-100 text-red-800 border-red-300';
+                    } else if (act.includes('thẩm định') || act.includes('nộp')) {
+                        actionBadge = 'bg-blue-100 text-blue-900 border-blue-300';
+                    } else if (act.includes('tài khoản') || act.includes('quyền')) {
+                        actionBadge = 'bg-purple-100 text-purple-900 border-purple-300';
+                    }
+
+                    return `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-5 py-3.5 font-mono text-slate-700 text-[11px] whitespace-nowrap">${l.thoiGian}</td>
+                            <td class="px-5 py-3.5 font-mono font-bold text-blue-900">${l.tenDangNhap}</td>
+                            <td class="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${l.hoTen}</td>
+                            <td class="px-5 py-3.5 whitespace-nowrap">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${actionBadge}">
+                                    ${l.hanhDong}
+                                </span>
+                            </td>
+                            <td class="px-5 py-3.5 font-mono-cert font-bold text-slate-800">${l.doiTuong || '---'}</td>
+                            <td class="px-5 py-3.5 font-mono text-slate-500 text-[11px]">${l.diaChiIp || '127.0.0.1'}</td>
+                            <td class="px-5 py-3.5 font-mono text-slate-400 text-[10px] truncate max-w-[120px]" title="${l.maHash}">${l.maHash ? l.maHash.substring(0, 18) + '...' : '---'}</td>
+                            <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                <button onclick="viewAuditDetail(${l.id})" class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded font-semibold text-xs border border-blue-200 transition">
+                                    Xem chi tiết
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-red-500">Lỗi kết nối cơ sở dữ liệu nhật ký.</td></tr>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAuditLogs);
+    </script>
+</body>
+</html>
