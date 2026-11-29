@@ -204,6 +204,7 @@ namespace QuanLyBangCapChungChi
                     hoiDongThi = c.HoiDongThi ?? "Hội Đồng Khảo Thí Quốc Gia",
                     ngayThi = c.NgayThiHoacCap.ToString("dd/MM/yyyy"),
                     ngayCap = c.NgayThiHoacCap.ToString("dd/MM/yyyy"),
+                    ngayCapRaw = c.NgayThiHoacCap.ToString("yyyy-MM-dd"),
                     ngayHetHan = c.NgayHetHan?.ToString("dd/MM/yyyy") ?? "Vĩnh viễn",
                     ngayNop = c.NgayNop.ToString("dd/MM/yyyy HH:mm"),
                     fileDinhKemUrl = c.FileDinhKemUrl,
@@ -367,6 +368,66 @@ namespace QuanLyBangCapChungChi
                 return Results.Ok(new { success, soHieu = newCert.SoHieuChungChi });
             });
 
+            // API: Cập nhật / Sửa chứng chỉ từ Admin
+            app.MapPost("/api/chungchi/update", async (ChungChiUpdateDto dto, ApplicationDbContext context, IChungChiService service) =>
+            {
+                var cert = await context.ChungChis.Include(c => c.SinhVien).Include(c => c.LoaiChungChi).FirstOrDefaultAsync(c => c.Id == dto.Id);
+                if (cert == null) return Results.NotFound(new { success = false, message = "Không tìm thấy chứng chỉ." });
+
+                if (!string.IsNullOrWhiteSpace(dto.SoHieu)) cert.SoHieuChungChi = dto.SoHieu.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.LoaiChungChi))
+                {
+                    var loai = await context.LoaiChungChis.FirstOrDefaultAsync(l => l.TenChungChi.Contains(dto.LoaiChungChi)) ?? cert.LoaiChungChi;
+                    if (loai != null) cert.LoaiChungChiId = loai.Id;
+                }
+
+                if (!string.IsNullOrWhiteSpace(dto.DiemNghe)) cert.DiemNghe = dto.DiemNghe.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.DiemDoc)) cert.DiemDoc = dto.DiemDoc.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.DiemViet)) cert.DiemViet = dto.DiemViet.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.DiemNoi)) cert.DiemNoi = dto.DiemNoi.Trim();
+
+                var (finalDiemSo, finalBac) = CalculateScoreAndGrade(dto.LoaiChungChi ?? cert.LoaiChungChi?.TenChungChi ?? "VSTEP", cert.DiemNghe, cert.DiemDoc, cert.DiemViet, cert.DiemNoi, dto.DiemSo, dto.Bac);
+                cert.DiemSoHoacXepLoai = finalDiemSo;
+                cert.BacNgoaiNgu = finalBac;
+
+                if (dto.NgayCap.HasValue)
+                {
+                    cert.NgayThiHoacCap = dto.NgayCap.Value;
+                    cert.NgayHetHan = dto.NgayCap.Value.AddYears(2);
+                }
+                if (!string.IsNullOrWhiteSpace(dto.HoiDongThi)) cert.HoiDongThi = dto.HoiDongThi.Trim();
+
+                // Cập nhật thông tin thí sinh liên quan
+                if (cert.SinhVien != null)
+                {
+                    if (!string.IsNullOrWhiteSpace(dto.HoTen)) cert.SinhVien.HoTen = dto.HoTen.Trim();
+                    if (!string.IsNullOrWhiteSpace(dto.SoCccd)) cert.SinhVien.SoCccd = dto.SoCccd.Trim();
+                }
+
+                // Tái tạo mã hash bảo mật SHA-256
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                {
+                    var raw = $"{cert.SoHieuChungChi}|{cert.SinhVien?.SoCccd}|{cert.SinhVien?.HoTen}|{cert.DiemSoHoacXepLoai}|{cert.NgayThiHoacCap:yyyyMMdd}|BGDDT_2026";
+                    var bytes = System.Text.Encoding.UTF8.GetBytes(raw);
+                    cert.MaHashSha256 = Convert.ToHexString(sha.ComputeHash(bytes)).ToLower();
+                }
+
+                context.NhatKyHeThongs.Add(new NhatKyHeThong
+                {
+                    ThoiGian = DateTime.Now,
+                    TenDangNhap = "admin_khaothi",
+                    HoTen = "TS. Trần Quang Hưng",
+                    HanhDong = "Cập nhật chứng chỉ",
+                    DoiTuong = cert.SoHieuChungChi,
+                    ChiTiet = $"Chỉnh sửa thông tin chứng chỉ {cert.SoHieuChungChi} của thí sinh {cert.SinhVien?.HoTen} (Điểm: {cert.DiemSoHoacXepLoai}, Bậc: {cert.BacNgoaiNgu}).",
+                    DiaChiIp = "127.0.0.1",
+                    MaHash = cert.MaHashSha256
+                });
+
+                await context.SaveChangesAsync();
+                return Results.Ok(new { success = true });
+            });
+
             // API: Nhập danh sách chứng chỉ từ Excel
             app.MapPost("/api/chungchi/import", async (List<ChungChiImportDto> list, ApplicationDbContext context, IChungChiService service) =>
             {
@@ -459,10 +520,11 @@ namespace QuanLyBangCapChungChi
                 return Results.File(bytes, "text/csv; charset=utf-8", "DanhSach_ChungChi_NgoaiNgu_2026.csv");
             });
 
-            // API: Quản lý Thí sinh
+            // API: Quản lý Thí sinh (Chỉ những thí sinh đã được cấp chứng chỉ)
             app.MapGet("/api/thisinh/all", async (ApplicationDbContext context) =>
             {
                 var list = await context.SinhViens
+                    .Where(s => context.ChungChis.Any(c => c.MaSinhVien == s.MaSinhVien))
                     .Include(s => s.DanhSachChungChi)
                     .ThenInclude(c => c.LoaiChungChi)
                     .OrderBy(s => s.HoTen)
@@ -472,9 +534,11 @@ namespace QuanLyBangCapChungChi
                         hoTen = s.HoTen,
                         soCccd = s.SoCccd,
                         ngaySinh = s.NgaySinh.ToString("dd/MM/yyyy"),
-                        lop = s.Lop,
-                        khoa = s.Khoa,
-                        email = s.Email,
+                        ngaySinhRaw = s.NgaySinh.ToString("yyyy-MM-dd"),
+                        lop = s.Lop ?? "---",
+                        khoa = s.Khoa ?? "---",
+                        email = s.Email ?? "---",
+                        soDienThoai = s.SoDienThoai ?? "---",
                         soChungChi = s.DanhSachChungChi.Count,
                         chungChiGanNhat = s.DanhSachChungChi.OrderByDescending(c => c.NgayThiHoacCap).Select(c => $"{(c.LoaiChungChi != null ? c.LoaiChungChi.TenChungChi : "Khác")} ({c.DiemSoHoacXepLoai})").FirstOrDefault() ?? "Chưa có"
                     })
@@ -492,6 +556,36 @@ namespace QuanLyBangCapChungChi
                     return Results.BadRequest(new { success = false, message = "Mã sinh viên đã tồn tại." });
 
                 context.SinhViens.Add(sv);
+                await context.SaveChangesAsync();
+                return Results.Ok(new { success = true });
+            });
+
+            // API: Cập nhật / Sửa thông tin thí sinh
+            app.MapPost("/api/thisinh/update", async (ThisinhUpdateDto dto, ApplicationDbContext context) =>
+            {
+                var sv = await context.SinhViens.FirstOrDefaultAsync(s => s.MaSinhVien == dto.MaSinhVien);
+                if (sv == null) return Results.NotFound(new { success = false, message = "Không tìm thấy thí sinh." });
+
+                if (!string.IsNullOrWhiteSpace(dto.HoTen)) sv.HoTen = dto.HoTen.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.SoCccd)) sv.SoCccd = dto.SoCccd.Trim();
+                if (dto.NgaySinh.HasValue) sv.NgaySinh = dto.NgaySinh.Value;
+                if (!string.IsNullOrWhiteSpace(dto.Lop)) sv.Lop = dto.Lop.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.Khoa)) sv.Khoa = dto.Khoa.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.Email)) sv.Email = dto.Email.Trim();
+                if (!string.IsNullOrWhiteSpace(dto.SoDienThoai)) sv.SoDienThoai = dto.SoDienThoai.Trim();
+
+                context.NhatKyHeThongs.Add(new NhatKyHeThong
+                {
+                    ThoiGian = DateTime.Now,
+                    TenDangNhap = "admin_khaothi",
+                    HoTen = "TS. Trần Quang Hưng",
+                    HanhDong = "Cập nhật thí sinh",
+                    DoiTuong = sv.MaSinhVien,
+                    ChiTiet = $"Cập nhật hồ sơ thí sinh {sv.HoTen} (MSSV: {sv.MaSinhVien}, CCCD: {sv.SoCccd}, Lớp: {sv.Lop}).",
+                    DiaChiIp = "127.0.0.1",
+                    MaHash = Guid.NewGuid().ToString("N")
+                });
+
                 await context.SaveChangesAsync();
                 return Results.Ok(new { success = true });
             });
@@ -1039,7 +1133,9 @@ namespace QuanLyBangCapChungChi
 
     public record CertActionDto(int? Id, string? LyDo);
     public record ChungChiCreateDto(string MaSinhVien, string HoTen, string? SoCccd, string LoaiChungChi, string DiemSo, string? Bac, string? SoHieu, DateTime? NgayCap, string DiemNghe, string DiemDoc, string DiemViet, string DiemNoi, string? HoiDongThi);
+    public record ChungChiUpdateDto(int Id, string? SoHieu, string? MaSinhVien, string? HoTen, string? SoCccd, string? LoaiChungChi, string? Bac, string? DiemNghe, string? DiemDoc, string? DiemViet, string? DiemNoi, string? DiemSo, DateTime? NgayCap, string? HoiDongThi);
     public record ChungChiImportDto(string MaSinhVien, string HoTen, string? SoCccd, DateTime? NgaySinh, string? Lop, string LoaiChungChi, string DiemSo, string? Bac, string? SoHieu, string DiemNghe, string DiemDoc, string DiemViet, string DiemNoi, DateTime? NgayCap, string? HoiDongThi);
+    public record ThisinhUpdateDto(string MaSinhVien, string HoTen, string? SoCccd, DateTime? NgaySinh, string? Lop, string? Khoa, string? Email, string? SoDienThoai);
     public record TaiKhoanUpdateDto(int Id, string? HoTen, string? Email, string? SoDienThoai, string? VaiTro, string? MatKhau, bool? DaKichHoat);
     public record YeuCauCapBanCungCreateDto(string SoHieu, string HoTen, string? MaSinhVien, string SoDienThoai, string Email, string? HinhThucNhan, string? DiaChiNhan, string? GhiChu);
     public record YeuCauCapBanCungApproveDto(int Id, DateTime NgayHenLay, string? DiaDiemHen, string? GhiChuDuyet);

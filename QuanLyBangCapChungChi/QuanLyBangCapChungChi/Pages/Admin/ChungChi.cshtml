@@ -303,6 +303,104 @@
         </div>
     </div>
 
+    <!-- MODAL CHỈNH SỬA CHỨNG CHỈ -->
+    <div id="modal-edit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-bold text-slate-900 text-base">Chỉnh Sửa Thông Tin Chứng Chỉ</h3>
+                <button onclick="closeModalEdit()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+            </div>
+            <form onsubmit="handleUpdateCert(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="edit-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Số hiệu chứng chỉ <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-sohieu" required class="w-full px-3 py-2 border rounded-lg font-mono uppercase bg-slate-50">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Loại chứng chỉ <span class="text-red-500">*</span></label>
+                        <select id="edit-loai" required class="w-full px-3 py-2 border rounded-lg bg-white" onchange="onEditLoaiChange()">
+                            <option value="VSTEP">VSTEP</option>
+                            <option value="IELTS">IELTS Academic</option>
+                            <option value="TOEIC">TOEIC</option>
+                            <option value="JLPT">JLPT</option>
+                            <option value="HSK">HSK</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Họ và tên thí sinh <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-hoten" required class="w-full px-3 py-2 border rounded-lg uppercase">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Số CCCD/Hộ chiếu <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-cccd" required class="w-full px-3 py-2 border rounded-lg font-mono">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Ngày cấp / Ngày thi <span class="text-red-500">*</span></label>
+                        <input type="date" id="edit-ngaycap" required class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Trình độ / Bậc đạt được <span class="text-red-500">*</span></label>
+                        <select id="edit-trinhdo" required class="w-full px-3 py-2 border rounded-lg bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-[#1E3A8A]">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Điểm thành phần bắt buộc & Tự động tính Tổng điểm -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-slate-800 text-xs">Điểm số thành phần: <span class="text-red-500">*</span></span>
+                        <span id="edit-calc-hint" class="text-[11px] text-blue-700 font-semibold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Tự động tính Tổng & Bậc chuẩn</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2">
+                        <div>
+                            <span id="edit-lbl-nghe" class="text-[10px] text-slate-500 block">Nghe *</span>
+                            <input type="number" step="0.1" id="edit-nghe" required oninput="calcEditScores()" class="w-full px-2 py-1.5 border rounded text-center font-bold focus:ring-1 focus:ring-blue-600">
+                        </div>
+                        <div>
+                            <span id="edit-lbl-doc" class="text-[10px] text-slate-500 block">Đọc *</span>
+                            <input type="number" step="0.1" id="edit-doc" required oninput="calcEditScores()" class="w-full px-2 py-1.5 border rounded text-center font-bold focus:ring-1 focus:ring-blue-600">
+                        </div>
+                        <div>
+                            <span id="edit-lbl-viet" class="text-[10px] text-slate-500 block">Viết *</span>
+                            <input type="number" step="0.1" id="edit-viet" required oninput="calcEditScores()" class="w-full px-2 py-1.5 border rounded text-center font-bold focus:ring-1 focus:ring-blue-600">
+                        </div>
+                        <div>
+                            <span id="edit-lbl-noi" class="text-[10px] text-slate-500 block">Nói *</span>
+                            <input type="number" step="0.1" id="edit-noi" required oninput="calcEditScores()" class="w-full px-2 py-1.5 border rounded text-center font-bold focus:ring-1 focus:ring-blue-600">
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-blue-700 font-bold block">Tổng kết *</span>
+                            <input type="text" id="edit-tong" readonly required class="w-full px-2 py-1.5 border rounded text-center font-extrabold text-blue-900 bg-blue-100/70 border-blue-300 cursor-not-allowed shadow-inner">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Hội đồng thi <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-hoidong" required class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1 text-slate-700">Mã sinh viên / MSSV</label>
+                        <input type="text" id="edit-mssv" readonly class="w-full px-3 py-2 border rounded-lg bg-slate-100 font-mono text-slate-600">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t flex justify-end gap-2">
+                    <button type="button" onclick="closeModalEdit()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-[#1E3A8A] text-white font-bold rounded-lg hover:bg-blue-900 shadow">Lưu Thay Đổi & Cập Nhật CSDL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         let allCerts = [];
         let currentViewingCertId = null;
@@ -637,6 +735,7 @@
                         </td>
                         <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
                             ${!isRevoked ? `
+                                <button onclick="openModalEdit(${c.id})" class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded font-semibold hover:bg-blue-100 text-xs border border-blue-200" title="Chỉnh sửa thông tin chứng chỉ">Sửa</button>
                                 <a href="/InChungChi?soHieu=${encodeURIComponent(c.soHieu)}" target="_blank" class="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded font-semibold hover:bg-emerald-100 text-xs border border-emerald-200" title="In hoặc lưu file PDF">In PDF</a>
                             ` : `
                                 <span class="px-2.5 py-1 bg-slate-100 text-slate-400 rounded font-semibold text-xs border border-slate-200 cursor-not-allowed" title="Chứng chỉ đã bị thu hồi / hủy hiệu lực pháp lý, không được phép in">Cấm In</span>
@@ -735,6 +834,109 @@
                     alert('Cấp phát và ký số chứng chỉ thành công!');
                 } else {
                     alert('Lỗi: ' + (resData.message || 'Không thể tạo chứng chỉ'));
+                }
+            } catch (err) {
+                alert('Lỗi khi gửi dữ liệu lên máy chủ');
+            }
+        }
+
+        let editScoreCalc = null;
+
+        function openModalEdit(id) {
+            const cert = allCerts.find(c => c.id === id);
+            if (!cert) return;
+
+            document.getElementById('edit-id').value = cert.id;
+            document.getElementById('edit-sohieu').value = cert.soHieu || '';
+            document.getElementById('edit-mssv').value = cert.maSinhVien || '';
+            document.getElementById('edit-hoten').value = cert.hoTen || '';
+            document.getElementById('edit-cccd').value = cert.cccd || '';
+
+            const t = (cert.loai || cert.loaiChungChi || 'VSTEP').toUpperCase();
+            if (t.includes('IELTS')) document.getElementById('edit-loai').value = 'IELTS';
+            else if (t.includes('TOEIC')) document.getElementById('edit-loai').value = 'TOEIC';
+            else if (t.includes('JLPT')) document.getElementById('edit-loai').value = 'JLPT';
+            else if (t.includes('HSK')) document.getElementById('edit-loai').value = 'HSK';
+            else document.getElementById('edit-loai').value = 'VSTEP';
+
+            if (cert.ngayCapRaw) {
+                document.getElementById('edit-ngaycap').value = cert.ngayCapRaw;
+            } else if (cert.ngayCap && cert.ngayCap.includes('/')) {
+                const parts = cert.ngayCap.split('/');
+                if (parts.length === 3) {
+                    document.getElementById('edit-ngaycap').value = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+                }
+            }
+
+            document.getElementById('edit-nghe').value = cert.diemNghe !== '---' ? cert.diemNghe : '7.0';
+            document.getElementById('edit-doc').value = cert.diemDoc !== '---' ? cert.diemDoc : '7.0';
+            document.getElementById('edit-viet').value = cert.diemViet !== '---' ? cert.diemViet : '6.5';
+            document.getElementById('edit-noi').value = cert.diemNoi !== '---' ? cert.diemNoi : '6.5';
+            document.getElementById('edit-tong').value = cert.diemTong || cert.diem || '7.0';
+            document.getElementById('edit-hoidong').value = cert.hoiDongThi || cert.hoiDong || 'Hội Đồng Khảo Thí Quốc Gia';
+
+            if (!editScoreCalc) {
+                editScoreCalc = setupCertScoreCalculator(
+                    'edit-loai', 'edit-trinhdo',
+                    'edit-nghe', 'edit-doc', 'edit-viet', 'edit-noi',
+                    'edit-tong', 'edit-calc-hint',
+                    { l: 'edit-lbl-nghe', r: 'edit-lbl-doc', w: 'edit-lbl-viet', s: 'edit-lbl-noi' }
+                );
+            } else {
+                editScoreCalc();
+            }
+
+            setTimeout(() => {
+                const trinhdoEl = document.getElementById('edit-trinhdo');
+                if (trinhdoEl && cert.trinhDo) {
+                    for (let opt of trinhdoEl.options) {
+                        if (opt.value === cert.trinhDo || opt.text.includes(cert.trinhDo)) {
+                            opt.selected = true;
+                            break;
+                        }
+                    }
+                }
+            }, 60);
+
+            document.getElementById('modal-edit').classList.remove('hidden');
+        }
+
+        function closeModalEdit() {
+            document.getElementById('modal-edit').classList.add('hidden');
+        }
+
+        async function handleUpdateCert(e) {
+            e.preventDefault();
+            const payload = {
+                id: parseInt(document.getElementById('edit-id').value),
+                soHieu: document.getElementById('edit-sohieu').value.trim(),
+                loaiChungChi: document.getElementById('edit-loai').value,
+                hoTen: document.getElementById('edit-hoten').value.trim(),
+                soCccd: document.getElementById('edit-cccd').value.trim(),
+                ngayCap: document.getElementById('edit-ngaycap').value,
+                bac: document.getElementById('edit-trinhdo').value.trim(),
+                diemNghe: document.getElementById('edit-nghe').value.trim(),
+                diemDoc: document.getElementById('edit-doc').value.trim(),
+                diemViet: document.getElementById('edit-viet').value.trim(),
+                diemNoi: document.getElementById('edit-noi').value.trim(),
+                diemSo: document.getElementById('edit-tong').value.trim(),
+                hoiDongThi: document.getElementById('edit-hoidong').value.trim(),
+                maSinhVien: document.getElementById('edit-mssv').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/chungchi/update', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const resData = await res.json();
+                if (resData.success) {
+                    closeModalEdit();
+                    loadCertificates(false);
+                    alert('Cập nhật thông tin chứng chỉ thành công!');
+                } else {
+                    alert('Lỗi: ' + (resData.message || 'Không thể cập nhật chứng chỉ'));
                 }
             } catch (err) {
                 alert('Lỗi khi gửi dữ liệu lên máy chủ');

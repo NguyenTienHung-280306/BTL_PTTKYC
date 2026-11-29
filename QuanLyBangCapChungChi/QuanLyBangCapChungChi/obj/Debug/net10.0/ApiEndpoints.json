@@ -1,7 +1,7 @@
 [
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_18",
+    "Method": "\u003CMain\u003Eb__0_20",
     "RelativePath": "api/audit/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -98,7 +98,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_8",
+    "Method": "\u003CMain\u003Eb__0_9",
     "RelativePath": "api/chungchi/export-csv",
     "HttpMethod": "GET",
     "IsController": false,
@@ -114,7 +114,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_7",
+    "Method": "\u003CMain\u003Eb__0_8",
     "RelativePath": "api/chungchi/import",
     "HttpMethod": "POST",
     "IsController": false,
@@ -152,7 +152,29 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_11",
+    "Method": "\u003CMain\u003Eb__0_7",
+    "RelativePath": "api/chungchi/update",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "QuanLyBangCapChungChi.ChungChiUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
+    "Method": "\u003CMain\u003Eb__0_13",
     "RelativePath": "api/dotthi/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -168,7 +190,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_12",
+    "Method": "\u003CMain\u003Eb__0_14",
     "RelativePath": "api/dotthi/create",
     "HttpMethod": "POST",
     "IsController": false,
@@ -190,7 +212,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_13",
+    "Method": "\u003CMain\u003Eb__0_15",
     "RelativePath": "api/dotthi/toggle",
     "HttpMethod": "POST",
     "IsController": false,
@@ -228,7 +250,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_17",
+    "Method": "\u003CMain\u003Eb__0_19",
     "RelativePath": "api/lienhe/submit",
     "HttpMethod": "POST",
     "IsController": false,
@@ -250,7 +272,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_19",
+    "Method": "\u003CMain\u003Eb__0_21",
     "RelativePath": "api/sinhvien/certs",
     "HttpMethod": "GET",
     "IsController": false,
@@ -272,7 +294,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_14",
+    "Method": "\u003CMain\u003Eb__0_16",
     "RelativePath": "api/taikhoan/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -288,7 +310,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_15",
+    "Method": "\u003CMain\u003Eb__0_17",
     "RelativePath": "api/taikhoan/create",
     "HttpMethod": "POST",
     "IsController": false,
@@ -310,7 +332,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_16",
+    "Method": "\u003CMain\u003Eb__0_18",
     "RelativePath": "api/taikhoan/update",
     "HttpMethod": "POST",
     "IsController": false,
@@ -332,7 +354,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_9",
+    "Method": "\u003CMain\u003Eb__0_10",
     "RelativePath": "api/thisinh/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -348,7 +370,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_10",
+    "Method": "\u003CMain\u003Eb__0_11",
     "RelativePath": "api/thisinh/create",
     "HttpMethod": "POST",
     "IsController": false,
@@ -357,6 +379,28 @@
       {
         "Name": "sv",
         "Type": "QuanLyBangCapChungChi.Models.SinhVien",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
+    "Method": "\u003CMain\u003Eb__0_12",
+    "RelativePath": "api/thisinh/update",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "QuanLyBangCapChungChi.ThisinhUpdateDto",
         "IsRequired": true
       }
     ],
@@ -397,7 +441,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_21",
+    "Method": "\u003CMain\u003Eb__0_23",
     "RelativePath": "api/yeucau-bancung/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -424,7 +468,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_23",
+    "Method": "\u003CMain\u003Eb__0_25",
     "RelativePath": "api/yeucau-bancung/approve",
     "HttpMethod": "POST",
     "IsController": false,
@@ -446,7 +490,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_20",
+    "Method": "\u003CMain\u003Eb__0_22",
     "RelativePath": "api/yeucau-bancung/create",
     "HttpMethod": "POST",
     "IsController": false,
@@ -468,7 +512,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_22",
+    "Method": "\u003CMain\u003Eb__0_24",
     "RelativePath": "api/yeucau-bancung/kpi",
     "HttpMethod": "GET",
     "IsController": false,
@@ -484,7 +528,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_25",
+    "Method": "\u003CMain\u003Eb__0_27",
     "RelativePath": "api/yeucau-bancung/mark-printed",
     "HttpMethod": "POST",
     "IsController": false,
@@ -500,7 +544,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_24",
+    "Method": "\u003CMain\u003Eb__0_26",
     "RelativePath": "api/yeucau-bancung/reject",
     "HttpMethod": "POST",
     "IsController": false,

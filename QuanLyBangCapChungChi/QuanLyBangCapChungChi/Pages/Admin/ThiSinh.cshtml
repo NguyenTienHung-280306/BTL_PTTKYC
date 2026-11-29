@@ -100,17 +100,21 @@
 
     <!-- Main -->
     <div class="flex-1 p-6 space-y-6 overflow-y-auto">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-                <h2 class="text-xl font-bold text-slate-900">Danh Sách Thí Sinh & Học Viên</h2>
-                <p class="text-xs text-slate-500">Quản lý thông tin định danh cá nhân, thẻ CCCD và hồ sơ chứng chỉ trong CSDL</p>
+                <h2 class="text-xl font-bold text-slate-900">Danh Sách Thí Sinh Đã Cấp Phát Bằng</h2>
+                <p class="text-xs text-slate-500">Chỉ quản lý các thí sinh đã có chứng chỉ văn bằng trong hệ thống. Tự động liên thông khi cấp chứng chỉ mới.</p>
             </div>
-            <button onclick="document.getElementById('modal-add-ts').classList.remove('hidden')" class="px-4 py-2 bg-[#1E3A8A] text-white text-xs font-bold rounded-lg shadow">+ Thêm Thí Sinh Mới</button>
+            <a href="/Admin/ChungChi" class="px-4 py-2 bg-[#1E3A8A] text-white text-xs font-bold rounded-lg shadow hover:bg-blue-900 transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Cấp Chứng Chỉ Mới</span>
+            </a>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-slate-200">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
                 <input type="text" id="ts-search" onkeyup="filterStudents()" placeholder="Tìm theo MSSV, CCCD hoặc Họ tên thí sinh..." class="w-full sm:w-80 px-3.5 py-2 border rounded-lg text-xs border-slate-300">
+                <span id="ts-total-count" class="text-xs font-bold text-slate-500">0 thí sinh</span>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-600">
@@ -132,45 +136,55 @@
         </div>
     </div>
 
-    <!-- Modal Thêm Thí Sinh -->
-    <div id="modal-add-ts" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center justify-between pb-3 border-b mb-4">
-                <h4 class="font-bold text-slate-900 text-sm">Thêm Thí Sinh Mới Vào Cơ Sở Dữ Liệu</h4>
-                <button onclick="document.getElementById('modal-add-ts').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">✕</button>
+    <!-- Modal Chỉnh Sửa Thí Sinh -->
+    <div id="modal-edit-ts" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b">
+                <h4 class="font-bold text-slate-900 text-sm">Chỉnh Sửa Thông Tin Thí Sinh</h4>
+                <button onclick="closeModalEditTs()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
             </div>
-            <form onsubmit="event.preventDefault(); createStudent();" class="space-y-3 text-xs">
+            <form onsubmit="event.preventDefault(); updateStudent();" class="space-y-3 text-xs">
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Mã Số Thí Sinh / MSSV <span class="text-red-500">*</span></label>
-                    <input type="text" id="add-mssv" required placeholder="VD: B21DCCN099" class="w-full px-3 py-2 border rounded-lg font-mono uppercase">
+                    <label class="block font-bold text-slate-700 mb-1">Mã Số Thí Sinh / MSSV</label>
+                    <input type="text" id="edit-mssv" readonly class="w-full px-3 py-2 border rounded-lg font-mono uppercase bg-slate-100 text-slate-600">
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Họ và Tên <span class="text-red-500">*</span></label>
-                    <input type="text" id="add-hoten" required placeholder="VD: ĐẶNG MINH TUẤN" class="w-full px-3 py-2 border rounded-lg uppercase">
+                    <input type="text" id="edit-hoten" required class="w-full px-3 py-2 border rounded-lg uppercase">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Số CCCD <span class="text-red-500">*</span></label>
-                        <input type="text" id="add-cccd" required placeholder="VD: 001203004812" class="w-full px-3 py-2 border rounded-lg font-mono">
+                        <label class="block font-bold text-slate-700 mb-1">Số CCCD / Hộ chiếu <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit-cccd" required class="w-full px-3 py-2 border rounded-lg font-mono">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Ngày Sinh <span class="text-red-500">*</span></label>
-                        <input type="date" id="add-ngaysinh" required value="2003-05-15" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="date" id="edit-ngaysinh" required class="w-full px-3 py-2 border rounded-lg">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Lớp</label>
-                        <input type="text" id="add-lop" value="D21CNPM02" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="text" id="edit-lop" class="w-full px-3 py-2 border rounded-lg">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Khoa</label>
-                        <input type="text" id="add-khoa" value="Công nghệ Thông tin" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="text" id="edit-khoa" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Email</label>
+                        <input type="email" id="edit-email" class="w-full px-3 py-2 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Số điện thoại</label>
+                        <input type="text" id="edit-sdt" class="w-full px-3 py-2 border rounded-lg font-mono">
                     </div>
                 </div>
                 <div class="pt-3 border-t flex justify-end gap-2">
-                    <button type="button" onclick="document.getElementById('modal-add-ts').classList.add('hidden')" class="px-4 py-2 border rounded-lg">Hủy</button>
-                    <button type="submit" class="px-5 py-2 bg-[#1E3A8A] text-white font-bold rounded-lg shadow">Lưu Vào Database</button>
+                    <button type="button" onclick="closeModalEditTs()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-[#1E3A8A] text-white font-bold rounded-lg hover:bg-blue-900 shadow">Lưu Thay Đổi</button>
                 </div>
             </form>
         </div>
@@ -184,17 +198,18 @@
                 const res = await fetch('/api/thisinh/all');
                 studentsData = await res.json();
                 renderStudents(studentsData);
+                document.getElementById('ts-total-count').innerText = `${studentsData.length} thí sinh đã cấp bằng`;
             } catch (e) { }
         }
 
         function renderStudents(list) {
             const tbody = document.getElementById('ts-table-body');
             if (!list || list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Không có thí sinh nào.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Không có thí sinh nào đã được cấp bằng.</td></tr>';
                 return;
             }
             tbody.innerHTML = list.map(s => `
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-slate-50 transition">
                     <td class="px-5 py-3.5 font-bold text-slate-900">${s.hoTen}</td>
                     <td class="px-5 py-3.5 font-mono">
                         <span class="text-blue-800 font-bold block">${s.maSinhVien}</span>
@@ -203,10 +218,11 @@
                     <td class="px-5 py-3.5">${s.ngaySinh}</td>
                     <td class="px-5 py-3.5">${s.khoa} - ${s.lop}</td>
                     <td class="px-5 py-3.5">
-                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold text-[11px]">${s.chungChiGanNhat}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 font-bold text-[11px] border border-blue-200">${s.chungChiGanNhat}</span>
                     </td>
-                    <td class="px-5 py-3.5 text-right text-blue-700 font-bold">
-                        <a href="/?cert=${encodeURIComponent(s.maSinhVien)}" target="_blank" class="hover:underline">Tra cứu</a>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
+                        <button onclick="openModalEditTs('${s.maSinhVien}')" class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded font-semibold text-xs border border-blue-200 transition" title="Chỉnh sửa thông tin thí sinh">Sửa thông tin</button>
+                        <a href="/?cert=${encodeURIComponent(s.maSinhVien)}" target="_blank" class="px-2.5 py-1 bg-slate-50 text-slate-700 hover:bg-slate-100 rounded font-semibold text-xs border border-slate-200 transition">Tra cứu</a>
                     </td>
                 </tr>
             `).join('');
@@ -222,29 +238,63 @@
             renderStudents(filtered);
         }
 
-        async function createStudent() {
+        function openModalEditTs(mssv) {
+            const s = studentsData.find(item => item.maSinhVien === mssv);
+            if (!s) return;
+
+            document.getElementById('edit-mssv').value = s.maSinhVien;
+            document.getElementById('edit-hoten').value = s.hoTen;
+            document.getElementById('edit-cccd').value = s.soCccd;
+            
+            if (s.ngaySinhRaw) {
+                document.getElementById('edit-ngaysinh').value = s.ngaySinhRaw;
+            } else if (s.ngaySinh && s.ngaySinh.includes('/')) {
+                const parts = s.ngaySinh.split('/');
+                if (parts.length === 3) {
+                    document.getElementById('edit-ngaysinh').value = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+                }
+            }
+
+            document.getElementById('edit-lop').value = s.lop !== '---' ? s.lop : '';
+            document.getElementById('edit-khoa').value = s.khoa !== '---' ? s.khoa : '';
+            document.getElementById('edit-email').value = s.email !== '---' ? s.email : '';
+            document.getElementById('edit-sdt').value = s.soDienThoai !== '---' ? s.soDienThoai : '';
+
+            document.getElementById('modal-edit-ts').classList.remove('hidden');
+        }
+
+        function closeModalEditTs() {
+            document.getElementById('modal-edit-ts').classList.add('hidden');
+        }
+
+        async function updateStudent() {
             const payload = {
-                maSinhVien: document.getElementById('add-mssv').value.trim(),
-                hoTen: document.getElementById('add-hoten').value.trim(),
-                soCccd: document.getElementById('add-cccd').value.trim(),
-                ngaySinh: document.getElementById('add-ngaysinh').value,
-                lop: document.getElementById('add-lop').value.trim(),
-                khoa: document.getElementById('add-khoa').value.trim(),
-                email: document.getElementById('add-mssv').value.trim().toLowerCase() + '@@student.edu.vn'
+                maSinhVien: document.getElementById('edit-mssv').value.trim(),
+                hoTen: document.getElementById('edit-hoten').value.trim(),
+                soCccd: document.getElementById('edit-cccd').value.trim(),
+                ngaySinh: document.getElementById('edit-ngaysinh').value,
+                lop: document.getElementById('edit-lop').value.trim(),
+                khoa: document.getElementById('edit-khoa').value.trim(),
+                email: document.getElementById('edit-email').value.trim(),
+                soDienThoai: document.getElementById('edit-sdt').value.trim()
             };
 
-            const res = await fetch('/api/thisinh/create', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            if (data.success) {
-                alert('Đã thêm thí sinh mới vào cơ sở dữ liệu thành công!');
-                document.getElementById('modal-add-ts').classList.add('hidden');
-                loadStudents();
-            } else {
-                alert(data.message || 'Lỗi thêm thí sinh!');
+            try {
+                const res = await fetch('/api/thisinh/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Cập nhật thông tin thí sinh thành công!');
+                    closeModalEditTs();
+                    loadStudents();
+                } else {
+                    alert(data.message || 'Lỗi cập nhật thí sinh!');
+                }
+            } catch (e) {
+                alert('Lỗi kết nối máy chủ!');
             }
         }
 
