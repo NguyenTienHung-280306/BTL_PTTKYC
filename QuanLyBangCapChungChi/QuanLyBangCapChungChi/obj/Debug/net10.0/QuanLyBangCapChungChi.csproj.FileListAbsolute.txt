@@ -130,3 +130,8 @@ E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\bin\Debug\net10.0\runt
 E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
 E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\QuanLyBangCapChungChi.csproj.AssemblyReference.cache
 E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\compressed\w3iztl07ca-{0}-sf91cu8t15-sf91cu8t15.gz
+E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\compressed\zp2oswfc0b-{0}-f55qwxk13d-f55qwxk13d.gz
+E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\compressed\z6bjomg0hf-{0}-46k77ithwr-46k77ithwr.gz
+E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\compressed\i1x2dmhnm4-{0}-1qh9gt5242-1qh9gt5242.gz
+E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\compressed\15vu9e88xs-{0}-dfx85ql597-dfx85ql597.gz
+E:\BTL_PTTKYC\QuanLyBangCapChungChi\QuanLyBangCapChungChi\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

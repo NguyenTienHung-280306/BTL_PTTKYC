@@ -1,7 +1,7 @@
 [
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_20",
+    "Method": "\u003CMain\u003Eb__0_21",
     "RelativePath": "api/audit/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -11,6 +11,33 @@
         "Name": "search",
         "Type": "System.String",
         "IsRequired": false
+      },
+      {
+        "Name": "role",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
+    "Method": "\u003CMain\u003Eb__0_16",
+    "RelativePath": "api/auth/login",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "QuanLyBangCapChungChi.LoginRequestDto",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": [
@@ -250,7 +277,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_19",
+    "Method": "\u003CMain\u003Eb__0_20",
     "RelativePath": "api/lienhe/submit",
     "HttpMethod": "POST",
     "IsController": false,
@@ -272,7 +299,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_21",
+    "Method": "\u003CMain\u003Eb__0_22",
     "RelativePath": "api/sinhvien/certs",
     "HttpMethod": "GET",
     "IsController": false,
@@ -294,7 +321,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_16",
+    "Method": "\u003CMain\u003Eb__0_17",
     "RelativePath": "api/taikhoan/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -310,7 +337,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_17",
+    "Method": "\u003CMain\u003Eb__0_18",
     "RelativePath": "api/taikhoan/create",
     "HttpMethod": "POST",
     "IsController": false,
@@ -332,7 +359,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_18",
+    "Method": "\u003CMain\u003Eb__0_19",
     "RelativePath": "api/taikhoan/update",
     "HttpMethod": "POST",
     "IsController": false,
@@ -441,7 +468,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_23",
+    "Method": "\u003CMain\u003Eb__0_24",
     "RelativePath": "api/yeucau-bancung/all",
     "HttpMethod": "GET",
     "IsController": false,
@@ -468,7 +495,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_25",
+    "Method": "\u003CMain\u003Eb__0_26",
     "RelativePath": "api/yeucau-bancung/approve",
     "HttpMethod": "POST",
     "IsController": false,
@@ -490,7 +517,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_22",
+    "Method": "\u003CMain\u003Eb__0_23",
     "RelativePath": "api/yeucau-bancung/create",
     "HttpMethod": "POST",
     "IsController": false,
@@ -512,7 +539,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_24",
+    "Method": "\u003CMain\u003Eb__0_25",
     "RelativePath": "api/yeucau-bancung/kpi",
     "HttpMethod": "GET",
     "IsController": false,
@@ -528,7 +555,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_27",
+    "Method": "\u003CMain\u003Eb__0_28",
     "RelativePath": "api/yeucau-bancung/mark-printed",
     "HttpMethod": "POST",
     "IsController": false,
@@ -544,7 +571,7 @@
   },
   {
     "ContainingType": "QuanLyBangCapChungChi.Program\u002B\u003C\u003Ec",
-    "Method": "\u003CMain\u003Eb__0_26",
+    "Method": "\u003CMain\u003Eb__0_27",
     "RelativePath": "api/yeucau-bancung/reject",
     "HttpMethod": "POST",
     "IsController": false,

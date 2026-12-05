@@ -626,15 +626,68 @@ namespace QuanLyBangCapChungChi
                 return Results.Ok(new { success = true, dangMo = d.DangMo });
             });
 
-            // API: Quản lý Tài khoản
+            // API: Đăng nhập xác thực Cán bộ / Quản trị viên
+            app.MapPost("/api/auth/login", async (LoginRequestDto dto, ApplicationDbContext context) =>
+            {
+                if (string.IsNullOrWhiteSpace(dto.TenDangNhap) || string.IsNullOrWhiteSpace(dto.MatKhau))
+                    return Results.BadRequest(new { success = false, message = "Vui lòng nhập tên đăng nhập và mật khẩu." });
+
+                var username = dto.TenDangNhap.Trim().ToLower();
+                var tk = await context.TaiKhoans.FirstOrDefaultAsync(t => t.TenDangNhap.ToLower() == username);
+                if (tk == null || tk.MatKhauHash != dto.MatKhau.Trim())
+                    return Results.BadRequest(new { success = false, message = "Tên đăng nhập hoặc mật khẩu không chính xác." });
+
+                if (!tk.DaKichHoat)
+                    return Results.BadRequest(new { success = false, message = "Tài khoản hiện đang bị tạm khóa. Vui lòng liên hệ Quản trị viên cấp cao." });
+
+                if (tk.VaiTro == VaiTro.SinhVien)
+                    return Results.BadRequest(new { success = false, message = "Tài khoản sinh viên không có quyền truy cập Cổng quản trị Admin Portal. Sinh viên vui lòng tra cứu văn bằng tại Cổng tra cứu công khai ngoài trang chủ." });
+
+                // Ghi nhật ký đăng nhập hệ thống
+                try
+                {
+                    context.NhatKyHeThongs.Add(new NhatKyHeThong
+                    {
+                        ThoiGian = DateTime.Now,
+                        TenDangNhap = tk.TenDangNhap,
+                        HoTen = tk.HoTen,
+                        HanhDong = "Đăng nhập hệ thống",
+                        DoiTuong = "Admin Portal",
+                        ChiTiet = $"Cán bộ {tk.HoTen} (Vai trò: {tk.VaiTro}) đăng nhập thành công vào Cổng Quản trị Admin.",
+                        DiaChiIp = "127.0.0.1",
+                        MaHash = Guid.NewGuid().ToString("N")
+                    });
+                    await context.SaveChangesAsync();
+                }
+                catch { }
+
+                return Results.Ok(new
+                {
+                    success = true,
+                    user = new
+                    {
+                        id = tk.Id,
+                        tenDangNhap = tk.TenDangNhap,
+                        hoTen = tk.HoTen,
+                        vaiTro = tk.VaiTro.ToString(),
+                        email = tk.Email,
+                        soDienThoai = tk.SoDienThoai
+                    }
+                });
+            });
+
+            // API: Quản lý Tài khoản (Chỉ cán bộ & quản trị viên, không có sinh viên)
             app.MapGet("/api/taikhoan/all", async (ApplicationDbContext context) =>
             {
                 var list = await context.TaiKhoans
-                    .OrderBy(t => t.TenDangNhap)
+                    .Where(t => t.VaiTro != VaiTro.SinhVien)
+                    .OrderBy(t => t.VaiTro)
+                    .ThenBy(t => t.TenDangNhap)
                     .Select(t => new
                     {
                         id = t.Id,
                         tenDangNhap = t.TenDangNhap,
+                        matKhau = t.MatKhauHash,
                         hoTen = t.HoTen,
                         email = t.Email,
                         soDienThoai = t.SoDienThoai,
@@ -651,8 +704,14 @@ namespace QuanLyBangCapChungChi
                 if (string.IsNullOrWhiteSpace(tk.TenDangNhap))
                     return Results.BadRequest(new { success = false, message = "Tên đăng nhập không được trống." });
 
-                if (await context.TaiKhoans.AnyAsync(t => t.TenDangNhap == tk.TenDangNhap))
-                    return Results.BadRequest(new { success = false, message = "Tên đăng nhập đã tồn tại." });
+                if (tk.VaiTro == VaiTro.SinhVien)
+                    return Results.BadRequest(new { success = false, message = "Trang quản trị Admin chỉ quản lý tài khoản Cán bộ & Quản trị viên, không cấp tài khoản cho Sinh viên." });
+
+                if (await context.TaiKhoans.AnyAsync(t => t.TenDangNhap.ToLower() == tk.TenDangNhap.Trim().ToLower()))
+                    return Results.BadRequest(new { success = false, message = "Tên đăng nhập đã tồn tại trong hệ thống." });
+
+                if (string.IsNullOrWhiteSpace(tk.MatKhauHash))
+                    tk.MatKhauHash = "123456";
 
                 context.TaiKhoans.Add(tk);
                 context.NhatKyHeThongs.Add(new NhatKyHeThong
@@ -680,7 +739,12 @@ namespace QuanLyBangCapChungChi
                 if (!string.IsNullOrWhiteSpace(dto.Email)) tk.Email = dto.Email;
                 if (!string.IsNullOrWhiteSpace(dto.SoDienThoai)) tk.SoDienThoai = dto.SoDienThoai;
                 if (!string.IsNullOrWhiteSpace(dto.MatKhau)) tk.MatKhauHash = dto.MatKhau;
-                if (Enum.TryParse<VaiTro>(dto.VaiTro, out var parsedRole)) tk.VaiTro = parsedRole;
+                if (Enum.TryParse<VaiTro>(dto.VaiTro, out var parsedRole))
+                {
+                    if (parsedRole == VaiTro.SinhVien)
+                        return Results.BadRequest(new { success = false, message = "Không thể chuyển tài khoản Admin sang vai trò Sinh viên." });
+                    tk.VaiTro = parsedRole;
+                }
                 if (dto.DaKichHoat.HasValue) tk.DaKichHoat = dto.DaKichHoat.Value;
 
                 context.NhatKyHeThongs.Add(new NhatKyHeThong
@@ -690,7 +754,7 @@ namespace QuanLyBangCapChungChi
                     HoTen = "TS. Trần Quang Hưng",
                     HanhDong = "Cập nhật phân quyền",
                     DoiTuong = tk.TenDangNhap,
-                    ChiTiet = $"Cập nhật quyền và thông tin tài khoản {tk.TenDangNhap} (Vai trò: {tk.VaiTro}, Trạng thái: {(tk.DaKichHoat ? "Hoạt động" : "Tạm khóa")}).",
+                    ChiTiet = $"Cập nhật quyền và thông tin tài khoản {tk.TenDangNhap} (Vai trò: {tk.VaiTro}, Mật khẩu: {tk.MatKhauHash}, Trạng thái: {(tk.DaKichHoat ? "Hoạt động" : "Tạm khóa")}).",
                     DiaChiIp = "127.0.0.1",
                     MaHash = Guid.NewGuid().ToString("N")
                 });
@@ -699,18 +763,176 @@ namespace QuanLyBangCapChungChi
                 return Results.Ok(new { success = true, message = "Cập nhật thông tin tài khoản thành công!" });
             });
 
-            // API: Tiếp nhận khiếu nại / hỗ trợ
-            app.MapPost("/api/lienhe/submit", async (YeuCauHoTro yc, ApplicationDbContext context) =>
+            // API: Tiếp nhận khiếu nại / hỗ trợ & tự động gửi mail về cho Hội đồng Khảo thí
+            app.MapPost("/api/lienhe/submit", async (YeuCauHoTro yc, ApplicationDbContext context, IEmailService emailService, IConfiguration config) =>
             {
+                // Đảm bảo bảng YeuCauHoTros luôn tồn tại trong SQLite database
+                try
+                {
+                    await context.Database.ExecuteSqlRawAsync(@"CREATE TABLE IF NOT EXISTS YeuCauHoTros (
+                        Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        HoTen TEXT NOT NULL,
+                        SoCccd TEXT NULL,
+                        SoHieuChungChi TEXT NULL,
+                        SoDienThoai TEXT NULL,
+                        Email TEXT NULL,
+                        NoiDung TEXT NOT NULL,
+                        NgayGui TEXT NOT NULL,
+                        TrangThai TEXT NULL
+                    );");
+                }
+                catch { }
+
                 yc.NgayGui = DateTime.Now;
+                yc.TrangThai = "Chờ xử lý";
                 context.YeuCauHoTros.Add(yc);
                 await context.SaveChangesAsync();
-                return Results.Ok(new { success = true, maPhieu = $"#YC-2026-{yc.Id:D4}" });
+
+                var maPhieu = $"#YC-2026-{yc.Id:D4}";
+                var councilEmail = config["EmailSettings:CouncilEmail"] ?? "nguyenntiennhungg280306@gmail.com";
+
+                // Soạn email gửi về cho Hội đồng Khảo thí
+                var bodyTextCouncil = $"HỘI ĐỒNG KHẢO THÍ & ĐẢM BẢO CHẤT LƯỢNG - TIẾP NHẬN THẮC MẮC/KHIẾU NẠI VĂN BẰNG\n" +
+                                      $"================================================================================\n" +
+                                      $"Mã phiếu tiếp nhận : {maPhieu}\n" +
+                                      $"Thời gian gửi       : {yc.NgayGui:dd/MM/yyyy HH:mm:ss}\n\n" +
+                                      $"THÔNG TIN THÍ SINH GỬI YÊU CẦU:\n" +
+                                      $"- Họ và tên         : {yc.HoTen}\n" +
+                                      $"- Số CCCD/Hộ chiếu  : {yc.SoCccd}\n" +
+                                      $"- Số hiệu chứng chỉ : {(string.IsNullOrWhiteSpace(yc.SoHieuChungChi) ? "Chưa cung cấp" : yc.SoHieuChungChi)}\n" +
+                                      $"- Số điện thoại     : {yc.SoDienThoai}\n" +
+                                      $"- Email liên hệ     : {yc.Email}\n\n" +
+                                      $"NỘI DUNG THẮC MẮC / KHIẾU NẠI:\n" +
+                                      $"{yc.NoiDung}\n\n" +
+                                      $"--------------------------------------------------------------------------------\n" +
+                                      $"Hệ thống Cổng thông tin Khảo thí & Cấp phát Bằng cấp Chứng chỉ";
+
+                var bodyHtmlCouncil = $@"
+                <div style='font-family: Arial, sans-serif; max-width: 680px; margin: auto; padding: 25px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;'>
+                    <div style='text-align: center; border-bottom: 2px solid #1E3A8A; padding-bottom: 15px;'>
+                        <h2 style='color: #1E3A8A; margin: 0; text-transform: uppercase;'>HỘI ĐỒNG KHẢO THÍ &amp; ĐẢM BẢO CHẤT LƯỢNG</h2>
+                        <p style='color: #64748b; font-size: 13px; margin: 5px 0 0 0;'>THÔNG BÁO TIẾP NHẬN THẮC MẮC / KHIẾU NẠI VĂN BẰNG TỪ CỔNG TRA CỨU</p>
+                    </div>
+                    <div style='padding: 20px 0;'>
+                        <div style='background-color: #eff6ff; border-left: 4px solid #1E3A8A; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px;'>
+                            <span style='font-size: 14px; color: #1e40af;'>Kính gửi <strong>Hội đồng Khảo thí</strong>, hệ thống vừa tiếp nhận một yêu cầu thắc mắc/đính chính mới từ cổng thông tin sinh viên với mã phiếu: <strong style='font-size: 16px; color: #dc2626;'>{maPhieu}</strong>.</span>
+                        </div>
+
+                        <div style='background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px;'>
+                            <h4 style='color: #1e3a8a; margin-top: 0; margin-bottom: 12px; font-size: 14px; text-transform: uppercase;'>👤 Thông tin thí sinh gửi yêu cầu:</h4>
+                            <table style='width: 100%; font-size: 13px; line-height: 1.8; color: #334155;'>
+                                <tr><td style='width: 180px; font-weight: bold;'>Họ và tên thí sinh:</td><td style='color: #0f172a; font-weight: bold; text-transform: uppercase;'>{yc.HoTen}</td></tr>
+                                <tr><td style='font-weight: bold;'>Số CCCD / Hộ chiếu:</td><td style='font-family: monospace; font-size: 14px; color: #0284c7;'>{yc.SoCccd}</td></tr>
+                                <tr><td style='font-weight: bold;'>Số hiệu chứng chỉ:</td><td style='font-family: monospace; font-size: 14px; font-weight: bold;'>{(string.IsNullOrWhiteSpace(yc.SoHieuChungChi) ? "Không có / Chưa cung cấp" : yc.SoHieuChungChi)}</td></tr>
+                                <tr><td style='font-weight: bold;'>Số điện thoại liên hệ:</td><td><a href='tel:{yc.SoDienThoai}' style='color: #1e40af; text-decoration: none;'>{yc.SoDienThoai}</a></td></tr>
+                                <tr><td style='font-weight: bold;'>Email thí sinh:</td><td><a href='mailto:{yc.Email}' style='color: #1e40af; text-decoration: none;'>{yc.Email}</a></td></tr>
+                                <tr><td style='font-weight: bold;'>Thời gian gửi:</td><td>{yc.NgayGui:dd/MM/yyyy HH:mm:ss}</td></tr>
+                            </table>
+                        </div>
+
+                        <div style='background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 16px; margin-bottom: 20px;'>
+                            <h4 style='color: #92400e; margin-top: 0; margin-bottom: 10px; font-size: 14px; text-transform: uppercase;'>📝 Nội dung thắc mắc / đề nghị giải quyết:</h4>
+                            <div style='background-color: #ffffff; border: 1px dashed #f59e0b; border-radius: 6px; padding: 12px; font-size: 13px; color: #1f2937; line-height: 1.6; white-space: pre-wrap;'>{System.Net.WebUtility.HtmlEncode(yc.NoiDung)}</div>
+                        </div>
+
+                        <div style='background-color: #f1f5f9; padding: 12px 16px; border-radius: 6px; font-size: 12px; color: #475569;'>
+                            <strong>📌 Hướng dẫn xử lý cho Cán bộ Hội đồng:</strong>
+                            <ul style='margin: 6px 0 0 0; padding-left: 20px;'>
+                                <li>Đăng nhập Cổng quản trị phân hệ Cán bộ Khảo thí để tra cứu hồ sơ gốc đối soát.</li>
+                                <li>Phản hồi trực tiếp tới thí sinh qua địa chỉ email: <strong>{yc.Email}</strong> hoặc số điện thoại <strong>{yc.SoDienThoai}</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style='border-top: 1px solid #e2e8f0; padding-top: 15px; font-size: 11px; color: #94a3b8; text-align: center;'>
+                        <p style='margin: 0;'>Email thông báo tự động từ Hệ Thống Quản Lý Bằng Cấp Chứng Chỉ Ngoại Ngữ.</p>
+                    </div>
+                </div>";
+
+                // 1. Gửi email tự động tới Hội đồng Khảo thí
+                var councilResult = await emailService.SendEmailAsync(
+                    councilEmail,
+                    "Hội Đồng Khảo Thí & ĐBCL",
+                    $"[Hội Đồng Khảo Thí] Tiếp nhận thắc mắc văn bằng {maPhieu} từ {yc.HoTen}",
+                    bodyTextCouncil,
+                    bodyHtmlCouncil
+                );
+
+                // 2. Gửi thư xác nhận tự động cho thí sinh (nếu có email)
+                if (!string.IsNullOrWhiteSpace(yc.Email))
+                {
+                    var bodyTextStudent = $"Kính gửi bạn {yc.HoTen},\n\n" +
+                                          $"Hệ thống đã tiếp nhận yêu cầu thắc mắc/đính chính văn bằng của bạn với mã phiếu: {maPhieu}.\n" +
+                                          $"Nội dung yêu cầu đã được tự động chuyển tiếp tới Hội đồng Khảo thí ({councilEmail}) để kiểm tra và xử lý.\n" +
+                                          $"Hội đồng sẽ phản hồi qua email hoặc số điện thoại {yc.SoDienThoai} của bạn trong 24h làm việc.\n\n" +
+                                          $"Trân trọng,\nHội đồng Khảo thí & Đảm bảo chất lượng";
+
+                    var bodyHtmlStudent = $@"
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 25px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;'>
+                        <div style='text-align: center; border-bottom: 2px solid #1E3A8A; padding-bottom: 12px;'>
+                            <h3 style='color: #1E3A8A; margin: 0;'>CỔNG TRA CỨU VĂN BẰNG &amp; CHỨNG CHỈ NGOẠI NGỮ</h3>
+                            <p style='color: #64748b; font-size: 12px; margin: 4px 0 0 0;'>XÁC NHẬN TIẾP NHẬN PHIẾU THẮC MẮC / KHIẾU NẠI</p>
+                        </div>
+                        <div style='padding: 20px 0;'>
+                            <p>Kính gửi bạn <strong>{yc.HoTen}</strong>,</p>
+                            <p>Hệ thống trân trọng xác nhận đã nhận được thắc mắc của bạn về văn bằng chứng chỉ:</p>
+                            <div style='background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px; border-radius: 8px; margin: 15px 0;'>
+                                <p style='margin: 4px 0;'>• <strong>Mã phiếu tiếp nhận:</strong> <span style='color: #15803d; font-family: monospace; font-size: 15px; font-weight: bold;'>{maPhieu}</span></p>
+                                <p style='margin: 4px 0;'>• <strong>Số CCCD:</strong> {yc.SoCccd}</p>
+                                <p style='margin: 4px 0;'>• <strong>Thời gian gửi:</strong> {yc.NgayGui:dd/MM/yyyy HH:mm:ss}</p>
+                                <p style='margin: 4px 0;'>• <strong>Tình trạng:</strong> Đã chuyển tiếp trực tiếp tới Hội đồng Khảo thí (<span style='color: #1e40af;'>{councilEmail}</span>)</p>
+                            </div>
+                            <p style='font-size: 13px; color: #475569;'>Hội đồng Khảo thí đang tiến hành rà soát sổ gốc và sẽ phản hồi giải quyết thắc mắc qua email này hoặc liên hệ số điện thoại <strong>{yc.SoDienThoai}</strong> trong vòng 24 giờ làm việc.</p>
+                        </div>
+                        <div style='border-top: 1px solid #e2e8f0; padding-top: 12px; font-size: 11px; color: #94a3b8; text-align: center;'>
+                            <p style='margin: 0;'>Hội Đồng Khảo Thí &amp; Đảm Bảo Chất Lượng Giáo Dục.</p>
+                        </div>
+                    </div>";
+
+                    await emailService.SendEmailAsync(
+                        yc.Email,
+                        yc.HoTen,
+                        $"[Xác nhận tiếp nhận] Phiếu thắc mắc văn bằng {maPhieu}",
+                        bodyTextStudent,
+                        bodyHtmlStudent
+                    );
+                }
+
+                // Ghi nhật ký hệ thống (Audit Log)
+                try
+                {
+                    context.NhatKyHeThongs.Add(new NhatKyHeThong
+                    {
+                        ThoiGian = DateTime.Now,
+                        TenDangNhap = "sinhvien_online",
+                        HoTen = yc.HoTen,
+                        HanhDong = "Gửi thắc mắc trực tuyến",
+                        DoiTuong = maPhieu,
+                        ChiTiet = $"Thí sinh {yc.HoTen} (CCCD: {yc.SoCccd}) gửi thắc mắc văn bằng. Hệ thống đã tự động gửi email thông báo tới Hội đồng Khảo thí ({councilEmail}). Trạng thái gửi mail: {(councilResult.Success ? "Thành công" : "Đã lưu bản sao")}.",
+                        DiaChiIp = "127.0.0.1",
+                        MaHash = Guid.NewGuid().ToString("N")
+                    });
+                    await context.SaveChangesAsync();
+                }
+                catch { }
+
+                return Results.Ok(new
+                {
+                    success = true,
+                    maPhieu = maPhieu,
+                    councilEmail = councilEmail,
+                    emailSent = councilResult.Success,
+                    message = councilResult.Message
+                });
             });
 
-            // API: Lấy nhật ký hệ thống (Audit Log)
-            app.MapGet("/api/audit/all", async (string? search, ApplicationDbContext context) =>
+            // API: Lấy nhật ký hệ thống (Audit Log - Chỉ dành riêng cho Quản trị viên Admin)
+            app.MapGet("/api/audit/all", async (string? search, string? role, ApplicationDbContext context) =>
             {
+                if (!string.IsNullOrWhiteSpace(role) && role.Trim().ToLower() != "admin")
+                {
+                    return Results.Json(new List<object>(), statusCode: 403);
+                }
+
                 var query = context.NhatKyHeThongs.AsQueryable();
                 if (!string.IsNullOrWhiteSpace(search))
                 {
@@ -1136,6 +1358,7 @@ namespace QuanLyBangCapChungChi
     public record ChungChiUpdateDto(int Id, string? SoHieu, string? MaSinhVien, string? HoTen, string? SoCccd, string? LoaiChungChi, string? Bac, string? DiemNghe, string? DiemDoc, string? DiemViet, string? DiemNoi, string? DiemSo, DateTime? NgayCap, string? HoiDongThi);
     public record ChungChiImportDto(string MaSinhVien, string HoTen, string? SoCccd, DateTime? NgaySinh, string? Lop, string LoaiChungChi, string DiemSo, string? Bac, string? SoHieu, string DiemNghe, string DiemDoc, string DiemViet, string DiemNoi, DateTime? NgayCap, string? HoiDongThi);
     public record ThisinhUpdateDto(string MaSinhVien, string HoTen, string? SoCccd, DateTime? NgaySinh, string? Lop, string? Khoa, string? Email, string? SoDienThoai);
+    public record LoginRequestDto(string TenDangNhap, string MatKhau);
     public record TaiKhoanUpdateDto(int Id, string? HoTen, string? Email, string? SoDienThoai, string? VaiTro, string? MatKhau, bool? DaKichHoat);
     public record YeuCauCapBanCungCreateDto(string SoHieu, string HoTen, string? MaSinhVien, string SoDienThoai, string Email, string? HinhThucNhan, string? DiaChiNhan, string? GhiChu);
     public record YeuCauCapBanCungApproveDto(int Id, DateTime NgayHenLay, string? DiaDiemHen, string? GhiChuDuyet);

@@ -13,6 +13,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>body { font-family: 'Inter', sans-serif; }</style>
+    <script src="/js/admin-auth.js"></script>
 </head>
 <body class="bg-[#F1F5F9] text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR ĐỒNG BỘ CHUẨN -->
@@ -113,6 +114,7 @@
                     <tr>
                         <th class="px-5 py-3.5">Họ Tên Cán Bộ</th>
                         <th class="px-5 py-3.5">Tên Đăng Nhập</th>
+                        <th class="px-5 py-3.5">Mật Khẩu</th>
                         <th class="px-5 py-3.5">Email / SĐT</th>
                         <th class="px-5 py-3.5">Vai Trò Hệ Thống</th>
                         <th class="px-5 py-3.5">Trạng Thái</th>
@@ -120,17 +122,17 @@
                     </tr>
                 </thead>
                 <tbody id="user-table-body" class="divide-y divide-slate-100">
-                    <tr><td colspan="6" class="p-4 text-center text-slate-400">Đang tải danh sách tài khoản...</td></tr>
+                    <tr><td colspan="7" class="p-4 text-center text-slate-400">Đang tải danh sách tài khoản cán bộ...</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <!-- Modal Thêm Tài Khoản -->
+    <!-- Modal Thêm Tài Khoản (Chỉ cán bộ & Admin) -->
     <div id="modal-adduser" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b pb-3">
-                <h3 class="font-bold text-slate-900 text-base">Thêm Tài Khoản Người Dùng Mới</h3>
+                <h3 class="font-bold text-slate-900 text-base">Thêm Tài Khoản Cán Bộ Mới</h3>
                 <button onclick="closeModalAddUser()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
             </div>
             <form onsubmit="handleAddUser(event)" class="space-y-3 text-xs">
@@ -144,25 +146,26 @@
                 </div>
                 <div>
                     <label class="block font-semibold mb-1 text-slate-700">Mật khẩu ban đầu <span class="text-red-500">*</span></label>
-                    <input type="password" id="u-password" required value="Password@123" class="w-full px-3 py-2 border rounded-lg">
+                    <input type="text" id="u-password" required value="123456" class="w-full px-3 py-2 border rounded-lg font-mono font-bold text-blue-900 bg-slate-50">
+                    <span class="text-[10px] text-slate-400 mt-0.5 block">Mật khẩu được lưu và hiển thị trực tiếp cho cán bộ.</span>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-semibold mb-1 text-slate-700">Email</label>
-                        <input type="email" id="u-email" placeholder="nam.hv@edu.vn" class="w-full px-3 py-2 border rounded-lg">
+                        <label class="block font-semibold mb-1 text-slate-700">Email công vụ</label>
+                        <input type="email" id="u-email" placeholder="nam.hv@moet.edu.vn" class="w-full px-3 py-2 border rounded-lg">
                     </div>
                     <div>
                         <label class="block font-semibold mb-1 text-slate-700">Số điện thoại</label>
-                        <input type="text" id="u-sdt" placeholder="0912345678" class="w-full px-3 py-2 border rounded-lg">
+                        <input type="text" id="u-sdt" placeholder="0912 345 678" class="w-full px-3 py-2 border rounded-lg">
                     </div>
                 </div>
                 <div>
-                    <label class="block font-semibold mb-1 text-slate-700">Vai trò</label>
-                    <select id="u-role" class="w-full px-3 py-2 border rounded-lg bg-white">
-                        <option value="CanBoKhaoThi">Cán Bộ Khảo Thí</option>
-                        <option value="Admin">Quản Trị Viên Cấp Cao</option>
-                        <option value="SinhVien">Thí Sinh / Sinh Viên</option>
+                    <label class="block font-semibold mb-1 text-slate-700">Vai trò phân quyền <span class="text-red-500">*</span></label>
+                    <select id="u-role" class="w-full px-3 py-2 border rounded-lg bg-white font-semibold">
+                        <option value="CanBoKhaoThi">Cán Bộ Khảo Thí (Nghiệp vụ văn bằng & cấp bằng)</option>
+                        <option value="Admin">Quản Trị Viên Hệ Thống (Toàn quyền)</option>
                     </select>
+                    <span class="text-[10px] text-amber-700 mt-1 block">📌 Lưu ý: Trang Admin chỉ dành cho Cán bộ Nhà trường, không cấp quyền cho sinh viên.</span>
                 </div>
                 <div class="pt-3 border-t flex justify-end gap-2">
                     <button type="button" onclick="closeModalAddUser()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy</button>
@@ -172,22 +175,27 @@
         </div>
     </div>
 
-    <!-- Modal Sửa Thông Tin Tài Khoản -->
+    <!-- Modal Sửa Thông Tin Tài Khoản & Mật Khẩu -->
     <div id="modal-edituser" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b pb-3">
-                <h3 class="font-bold text-slate-900 text-base">Chỉnh Sửa Thông Tin & Phân Quyền</h3>
+                <h3 class="font-bold text-slate-900 text-base">Chỉnh Sửa Cán Bộ &amp; Mật Khẩu</h3>
                 <button onclick="closeModalEditUser()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
             </div>
             <form onsubmit="handleEditUser(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="edit-id">
                 <div>
-                    <label class="block font-semibold mb-1 text-slate-700">Tên đăng nhập (Không thể sửa)</label>
-                    <input type="text" id="edit-username" disabled class="w-full px-3 py-2 border rounded-lg bg-slate-100 font-mono text-slate-500">
+                    <label class="block font-semibold mb-1 text-slate-700">Tên đăng nhập (Cố định)</label>
+                    <input type="text" id="edit-username" disabled class="w-full px-3 py-2 border rounded-lg bg-slate-100 font-mono font-bold text-blue-900">
                 </div>
                 <div>
                     <label class="block font-semibold mb-1 text-slate-700">Họ và tên cán bộ <span class="text-red-500">*</span></label>
                     <input type="text" id="edit-hoten" required class="w-full px-3 py-2 border rounded-lg">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1 text-slate-700">Mật khẩu đăng nhập <span class="text-red-500">*</span></label>
+                    <input type="text" id="edit-password" required class="w-full px-3 py-2 border rounded-lg font-mono font-bold text-blue-900 bg-slate-50">
+                    <span class="text-[10px] text-slate-400 mt-0.5 block">Nhập mật khẩu mới hoặc giữ nguyên mật khẩu hiện tại.</span>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -202,23 +210,18 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold mb-1 text-slate-700">Vai trò hệ thống</label>
-                        <select id="edit-role" class="w-full px-3 py-2 border rounded-lg bg-white">
+                        <select id="edit-role" class="w-full px-3 py-2 border rounded-lg bg-white font-semibold">
                             <option value="CanBoKhaoThi">Cán Bộ Khảo Thí</option>
-                            <option value="Admin">Quản Trị Viên Cấp Cao</option>
-                            <option value="SinhVien">Thí Sinh / Sinh Viên</option>
+                            <option value="Admin">Quản Trị Viên (Admin)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block font-semibold mb-1 text-slate-700">Trạng thái tài khoản</label>
-                        <select id="edit-status" class="w-full px-3 py-2 border rounded-lg bg-white">
+                        <select id="edit-status" class="w-full px-3 py-2 border rounded-lg bg-white font-semibold">
                             <option value="true">Hoạt động</option>
                             <option value="false">Tạm khóa</option>
                         </select>
                     </div>
-                </div>
-                <div>
-                    <label class="block font-semibold mb-1 text-slate-700">Đặt mật khẩu mới (Bỏ trống nếu không đổi)</label>
-                    <input type="password" id="edit-password" placeholder="Nhập mật khẩu mới..." class="w-full px-3 py-2 border rounded-lg">
                 </div>
                 <div class="pt-3 border-t flex justify-end gap-2">
                     <button type="button" onclick="closeModalEditUser()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Hủy</button>
@@ -242,14 +245,34 @@
             document.getElementById('edit-hoten').value = user.hoTen;
             document.getElementById('edit-email').value = user.email || '';
             document.getElementById('edit-sdt').value = user.soDienThoai || '';
-            document.getElementById('edit-role').value = user.vaiTro;
+            document.getElementById('edit-role').value = (user.vaiTro === 'Admin') ? 'Admin' : 'CanBoKhaoThi';
             document.getElementById('edit-status').value = user.daKichHoat ? 'true' : 'false';
-            document.getElementById('edit-password').value = '';
+            document.getElementById('edit-password').value = user.matKhau || '123456';
             document.getElementById('modal-edituser').classList.remove('hidden');
         }
 
         function closeModalEditUser() {
             document.getElementById('modal-edituser').classList.add('hidden');
+        }
+
+        function togglePasswordVisibility(id, realPwd) {
+            const el = document.getElementById(`pwd-display-${id}`);
+            if (!el) return;
+            if (el.innerText === '••••••') {
+                el.innerText = realPwd;
+                el.classList.add('text-blue-900', 'bg-blue-50');
+            } else {
+                el.innerText = '••••••';
+                el.classList.remove('text-blue-900', 'bg-blue-50');
+            }
+        }
+
+        function copyPassword(pwd) {
+            navigator.clipboard.writeText(pwd).then(() => {
+                alert('Đã sao chép mật khẩu: ' + pwd);
+            }).catch(() => {
+                prompt('Sao chép mật khẩu:', pwd);
+            });
         }
 
         async function loadUsers() {
@@ -259,23 +282,56 @@
                 cachedUsers = users;
                 const tbody = document.getElementById('user-table-body');
                 if (!users || users.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">Chưa có người dùng nào.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">Chưa có tài khoản cán bộ nào.</td></tr>`;
                     return;
                 }
                 tbody.innerHTML = users.map(u => {
                     const isActive = u.daKichHoat !== false && u.trangThai !== 'Tạm khóa';
                     const statusText = isActive ? 'Hoạt động' : 'Tạm khóa';
                     const badgeClass = isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300';
+                    const isAdmin = u.vaiTro === 'Admin';
+                    const roleBadge = isAdmin
+                        ? '<span class="px-2.5 py-1 rounded bg-purple-100 text-purple-900 font-bold border border-purple-200">Quản Trị Viên (Admin)</span>'
+                        : '<span class="px-2.5 py-1 rounded bg-blue-100 text-blue-900 font-bold border border-blue-200">Cán Bộ Khảo Thí</span>';
+                    const pwd = u.matKhau || '123456';
 
                     return `
                         <tr class="hover:bg-slate-50 transition">
-                            <td class="px-5 py-3.5 font-bold text-slate-900">${u.hoTen}</td>
-                            <td class="px-5 py-3.5 font-mono text-blue-900 font-semibold">${u.tenDangNhap}</td>
-                            <td class="px-5 py-3.5 text-slate-500">${u.email || u.soDienThoai || '---'}</td>
-                            <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">${u.vaiTro}</span></td>
+                            <td class="px-5 py-3.5 font-bold text-slate-900 flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg ${isAdmin ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'} flex items-center justify-center font-bold text-xs shrink-0">
+                                    ${u.hoTen ? u.hoTen.substring(0, 1).toUpperCase() : 'U'}
+                                </span>
+                                <div>
+                                    <div class="font-bold text-slate-900">${u.hoTen}</div>
+                                    <div class="text-[10px] text-slate-400 font-normal">Cán bộ Nhà trường</div>
+                                </div>
+                            </td>
+                            <td class="px-5 py-3.5">
+                                <span class="font-mono text-blue-900 font-bold bg-blue-50/80 px-2 py-1 rounded border border-blue-200 select-all">${u.tenDangNhap}</span>
+                            </td>
+                            <td class="px-5 py-3.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span id="pwd-display-${u.id}" class="font-mono bg-slate-100 text-slate-800 px-2.5 py-1 rounded border border-slate-300 font-bold text-xs tracking-wider select-all">
+                                        ${pwd}
+                                    </span>
+                                    <button type="button" onclick="togglePasswordVisibility(${u.id}, '${pwd}')" class="p-1 text-slate-400 hover:text-blue-700 rounded hover:bg-slate-100 transition" title="Ẩn/Hiện mật khẩu">
+                                        <svg id="eye-${u.id}" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    </button>
+                                    <button type="button" onclick="copyPassword('${pwd}')" class="p-1 text-slate-400 hover:text-emerald-700 rounded hover:bg-slate-100 transition" title="Sao chép mật khẩu">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    </button>
+                                </div>
+                            </td>
+                            <td class="px-5 py-3.5 text-slate-500">
+                                <div>${u.email || '---'}</div>
+                                <div class="text-[10px] text-slate-400 font-mono">${u.soDienThoai || ''}</div>
+                            </td>
+                            <td class="px-5 py-3.5">${roleBadge}</td>
                             <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full ${badgeClass} font-bold text-[11px]">${statusText}</span></td>
                             <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-2">
-                                <button onclick="openModalEditUser(${u.id})" class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded font-semibold text-xs border border-blue-200 shadow-sm transition">Sửa thông tin</button>
+                                <button onclick="openModalEditUser(${u.id})" class="px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg font-bold text-xs border border-blue-200 shadow-xs transition">
+                                    Sửa &amp; Đổi MK
+                                </button>
                             </td>
                         </tr>
                     `;
@@ -290,7 +346,7 @@
             const payload = {
                 hoTen: document.getElementById('u-hoten').value.trim(),
                 tenDangNhap: document.getElementById('u-username').value.trim(),
-                matKhauHash: document.getElementById('u-password').value,
+                matKhauHash: document.getElementById('u-password').value.trim() || '123456',
                 email: document.getElementById('u-email').value.trim(),
                 soDienThoai: document.getElementById('u-sdt').value.trim(),
                 vaiTro: document.getElementById('u-role').value,
@@ -306,7 +362,7 @@
                 if (resData.success) {
                     closeModalAddUser();
                     loadUsers();
-                    alert('Thêm tài khoản thành công!');
+                    alert('Thêm tài khoản cán bộ thành công!');
                 } else {
                     alert('Lỗi: ' + resData.message);
                 }
@@ -324,7 +380,7 @@
                 soDienThoai: document.getElementById('edit-sdt').value.trim(),
                 vaiTro: document.getElementById('edit-role').value,
                 daKichHoat: document.getElementById('edit-status').value === 'true',
-                matKhau: document.getElementById('edit-password').value
+                matKhau: document.getElementById('edit-password').value.trim()
             };
             try {
                 const res = await fetch('/api/taikhoan/update', {
@@ -336,7 +392,7 @@
                 if (resData.success) {
                     closeModalEditUser();
                     loadUsers();
-                    alert('Cập nhật thông tin tài khoản thành công!');
+                    alert('Cập nhật thông tin tài khoản và mật khẩu thành công!');
                 } else {
                     alert('Lỗi: ' + (resData.message || 'Không thể cập nhật'));
                 }

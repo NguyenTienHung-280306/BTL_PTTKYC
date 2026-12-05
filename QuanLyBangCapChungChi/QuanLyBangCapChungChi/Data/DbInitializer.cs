@@ -34,8 +34,27 @@ namespace QuanLyBangCapChungChi.Data
 
             await EnsureColumnExistsAsync(context, "NhatKyHeThongs", "HoTen", "TEXT NULL");
 
+            // Đảm bảo bảng YeuCauHoTros có đầy đủ cột
+            await EnsureColumnExistsAsync(context, "YeuCauHoTros", "SoCccd", "TEXT NULL");
+            await EnsureColumnExistsAsync(context, "YeuCauHoTros", "SoHieuChungChi", "TEXT NULL");
+            await EnsureColumnExistsAsync(context, "YeuCauHoTros", "SoDienThoai", "TEXT NULL");
+            await EnsureColumnExistsAsync(context, "YeuCauHoTros", "Email", "TEXT NULL");
+            await EnsureColumnExistsAsync(context, "YeuCauHoTros", "TrangThai", "TEXT NULL DEFAULT 'Chờ xử lý'");
+
             try
             {
+                await context.Database.ExecuteSqlRawAsync(@"CREATE TABLE IF NOT EXISTS YeuCauHoTros (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    HoTen TEXT NOT NULL,
+                    SoCccd TEXT NULL,
+                    SoHieuChungChi TEXT NULL,
+                    SoDienThoai TEXT NULL,
+                    Email TEXT NULL,
+                    NoiDung TEXT NOT NULL,
+                    NgayGui TEXT NOT NULL,
+                    TrangThai TEXT NULL
+                );");
+
                 await context.Database.ExecuteSqlRawAsync(@"CREATE TABLE IF NOT EXISTS NhatKyHeThongs (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     ThoiGian TEXT NOT NULL,
@@ -396,40 +415,56 @@ namespace QuanLyBangCapChungChi.Data
             context.ChungChis.AddRange(cc1, cc2, cc3, cc4, cc5);
             await context.SaveChangesAsync();
 
-            // 5. Seed Tài khoản
-            var tkAdmin = new TaiKhoan
+            // 5. Seed Tài khoản cán bộ & quản trị viên (Tuyệt đối không có tài khoản sinh viên trong Admin Portal)
+            try
             {
-                TenDangNhap = "admin_khaothi",
-                MatKhauHash = "123456",
-                HoTen = "TS. Trần Quang Hưng",
-                Email = "hung.tq@moet.edu.vn",
-                VaiTro = VaiTro.Admin,
-                DaKichHoat = true
-            };
+                var oldStudentAccounts = context.TaiKhoans.Where(t => t.VaiTro == VaiTro.SinhVien).ToList();
+                if (oldStudentAccounts.Any())
+                {
+                    context.TaiKhoans.RemoveRange(oldStudentAccounts);
+                    await context.SaveChangesAsync();
+                }
 
-            var tkCanBo = new TaiKhoan
-            {
-                TenDangNhap = "canbo_duyet",
-                MatKhauHash = "123456",
-                HoTen = "ThS. Lê Hoàng Yến",
-                Email = "yen.lh@moet.edu.vn",
-                VaiTro = VaiTro.CanBoKhaoThi,
-                DaKichHoat = true
-            };
+                if (!context.TaiKhoans.Any())
+                {
+                    var tkAdmin = new TaiKhoan
+                    {
+                        TenDangNhap = "admin_khaothi",
+                        MatKhauHash = "123456",
+                        HoTen = "TS. Trần Quang Hưng",
+                        Email = "hung.tq@moet.edu.vn",
+                        SoDienThoai = "0912 888 999",
+                        VaiTro = VaiTro.Admin,
+                        DaKichHoat = true
+                    };
 
-            var tkSinhVien = new TaiKhoan
-            {
-                TenDangNhap = "B21DCCN045",
-                MatKhauHash = "123456",
-                HoTen = "Nguyễn Văn An",
-                Email = "an.nv@student.edu.vn",
-                VaiTro = VaiTro.SinhVien,
-                MaSinhVien = "B21DCCN045",
-                DaKichHoat = true
-            };
+                    var tkCanBo = new TaiKhoan
+                    {
+                        TenDangNhap = "canbo_duyet",
+                        MatKhauHash = "123456",
+                        HoTen = "ThS. Lê Hoàng Yến",
+                        Email = "yen.lh@moet.edu.vn",
+                        SoDienThoai = "0988 123 456",
+                        VaiTro = VaiTro.CanBoKhaoThi,
+                        DaKichHoat = true
+                    };
 
-            context.TaiKhoans.AddRange(tkAdmin, tkCanBo, tkSinhVien);
-            await context.SaveChangesAsync();
+                    var tkVanThu = new TaiKhoan
+                    {
+                        TenDangNhap = "canbo_vanthu",
+                        MatKhauHash = "123456",
+                        HoTen = "CN. Nguyễn Minh Đức",
+                        Email = "duc.nm@moet.edu.vn",
+                        SoDienThoai = "0904 567 890",
+                        VaiTro = VaiTro.CanBoKhaoThi,
+                        DaKichHoat = true
+                    };
+
+                    context.TaiKhoans.AddRange(tkAdmin, tkCanBo, tkVanThu);
+                    await context.SaveChangesAsync();
+                }
+            }
+            catch { }
 
             // 6. Seed Yêu Cầu Cấp Bản Cứng mẫu
             if (!context.YeuCauCapBanCungs.Any())
